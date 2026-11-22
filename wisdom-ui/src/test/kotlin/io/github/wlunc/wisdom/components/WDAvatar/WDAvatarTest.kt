@@ -29,11 +29,18 @@ class WDAvatarTest {
     fun `回退链 photo 到 label 到 icon 到 empty`() {
         val label = WDAvatarValue.label("妈")
         val icon = WDAvatarValue.icon(WDIconName.Profile)
-        assertEquals(WDAvatarResolved.Photo, WDAvatarGeometry.resolve(WDAvatarValue.photo(androidx.compose.ui.graphics.ImageBitmap(1, 1), "妈")))
+        // JVM 单测不构造 ImageBitmap：`resolve` 的档位判定只读 hasPhoto/label/icon。
+        // 真实位图档由 WDAvatarValue.photo 的构造语义覆盖，这里不触发 android.graphics.Bitmap。
+        val empty = WDAvatarValue.photoOrFallback(null)
         assertEquals(WDAvatarResolved.Label, WDAvatarGeometry.resolve(label))
         assertEquals(WDAvatarResolved.Icon, WDAvatarGeometry.resolve(icon))
-        assertEquals(label, WDAvatarValue.photoOrFallback(null, label = "妈"))
-        assertNotEquals(label, WDAvatarValue.icon(WDIconName.Profile))
+        assertEquals(WDAvatarResolved.Empty, WDAvatarGeometry.resolve(empty))
+        assertEquals(WDAvatarResolved.Label,
+            WDAvatarGeometry.resolve(WDAvatarValue.photoOrFallback(null, label = "妈")))
+        assertEquals(WDAvatarResolved.Icon,
+            WDAvatarGeometry.resolve(WDAvatarValue.photoOrFallback(null, icon = WDIconName.Profile)))
+        assertNotEquals(WDAvatarGeometry.resolve(label),
+            WDAvatarGeometry.resolve(WDAvatarValue.icon(WDIconName.Profile)))
     }
 
     @Test

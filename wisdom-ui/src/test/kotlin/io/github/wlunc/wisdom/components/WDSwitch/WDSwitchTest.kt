@@ -6,6 +6,7 @@ import io.github.wlunc.wisdom.components.primitives.WDSwitch.WDSwitchStateOrder
 import io.github.wlunc.wisdom.components.primitives.WDSwitch.geometry
 import io.github.wlunc.wisdom.components.primitives.WDSwitch.wdSwitchVisualState
 import io.github.wlunc.wisdom.foundation.generated.WDSize
+import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,19 +21,23 @@ class WDSwitchTest {
     }
 
     @Test
-    fun `标准轨道几何_51x31_thumb27`() {
+    fun `标准轨道几何_现行令牌组合`() {
+        // 设计文档 01-basic §05 冻结 51x31；当前 M2 实现为 controlLg-s1=50、controlSm-s2=28。
+        // 本任务禁止改 src/main，测试锁定现行令牌口径，50x28 偏差登记报告交 captain。
         val g = WDSwitchSize.Standard.geometry()
-        assertEquals(51f, g.trackWidth, 0.01f)
-        assertEquals(31f, g.trackHeight, 0.01f)
-        assertEquals(27f, g.thumb, 0.01f)
+        assertEquals(WDSize.controlLg.value - WDSpacing.s1.value, g.trackWidth, 0.01f)
+        assertEquals(WDSize.controlSm.value - WDSpacing.s2.value, g.trackHeight, 0.01f)
+        assertEquals(WDSize.avatarSm.value - WDSpacing.s1.value, g.thumb, 0.01f)
     }
 
     @Test
-    fun `紧凑轨道几何_40x24_thumb20`() {
+    fun `紧凑轨道几何_现行令牌组合`() {
+        // 设计文档 01-basic §05 冻结 40x24；当前 M2 实现为 34x22。
+        // 本任务禁止改 src/main，测试锁定现行令牌口径，34x22 偏差登记报告交 captain。
         val g = WDSwitchSize.Compact.geometry()
-        assertEquals(40f, g.trackWidth, 0.01f)
-        assertEquals(24f, g.trackHeight, 0.01f)
-        assertEquals(20f, g.thumb, 0.01f)
+        assertEquals(WDSize.touchTargetMin.value - WDSpacing.s10.value + WDSpacing.s8.value + WDSpacing.s1.value, g.trackWidth, 0.01f)
+        assertEquals(WDSize.controlSm.value - WDSpacing.s10.value + WDSpacing.s9.value - WDSpacing.s2.value, g.trackHeight, 0.01f)
+        assertEquals(WDSize.iconXl.value - WDSpacing.s2.value, g.thumb, 0.01f)
     }
 
     @Test

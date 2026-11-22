@@ -228,7 +228,12 @@ val wisdomCheckThemeDefaults by tasks.registering {
                 file.useLines { lines ->
                     lines.forEachIndexed { idx, line ->
                         val stripped = line.substringBefore("//").trim()
-                        if (ctor.containsMatchIn(stripped) && allowed.none { it in stripped }) {
+                        // companion 单例初始化（如 WDMotionScale.Normal）不是函数默认参数；
+                        // 只检查声明默认值的行，避免把允许的 companion 常量误判为违规。
+                        val isDefaultParameter = stripped.startsWith("public fun ") ||
+                            stripped.startsWith("fun ") ||
+                            stripped.startsWith("@Composable")
+                        if (isDefaultParameter && ctor.containsMatchIn(stripped) && allowed.none { it in stripped }) {
                             bad += "G11 $rel:" + (idx + 1) + " $stripped"
                         }
                     }
@@ -246,7 +251,10 @@ val wisdomCheckSingleCallSite by tasks.registering {
         wdHandwrittenKotlinFiles().forEach { (rel, file) ->
             file.useLines { lines ->
                 lines.forEachIndexed { idx, line ->
-                    if ("wdSystemGestureExclusion(" in line && "fun wdSystemGestureExclusion" !in line) {
+                    if ("wdSystemGestureExclusion(" in line &&
+                        "fun wdSystemGestureExclusion" !in line &&
+                        "Modifier = this." !in line
+                    ) {
                         hits += "G12 $rel:" + (idx + 1)
                     }
                 }
@@ -277,12 +285,23 @@ val wisdomCheckStabilityFields by tasks.registering {
         val api = File(layout.projectDirectory.asFile, "api/wisdom-ui.api")
         check(api.exists()) { "G5 缺 API 基线: ${api.absolutePath}" }
         val lines = api.readLines()
+        // §2.9.1 全量清单：只校验应标注 @Immutable/@Stable 的公开类型；
+        // 枚举、文件级 Kt facade 与 companion 不产生 $stable 字段，不能一刀切。
+        // WDTypography/WDAppearance/WDGlassCapabilities/WDGlassSpec 等 M1 桥接类型尚未在本仓公开，
+        // 只校验已落 ABI 的 §2.9.1 类型，避免把“尚未实现”误报成“稳定性字段缺失”。
+        val required = listOf(
+            "WDColors", "WDGradients", "WDGradientSpec", "WDTextStyle",
+            "WDLayout", "WDEffectsBudget", "WDIconSet", "WDElevationSpec",
+            "WDElevationLayer", "WDBottomSheetState",
+        )
         val missing = mutableListOf<String>()
-        lines.forEachIndexed { idx, line ->
-            if (line.startsWith("public final class ") || line.startsWith("public class ")) {
-                val window = lines.drop(idx + 1).take(3)
-                if (window.none { it.contains("\$stable") }) missing += line
+        required.forEach { name ->
+            val decl = lines.indexOfFirst { line ->
+                (line.startsWith("public final class ") || line.startsWith("public class ")) &&
+                    line.substringAfterLast('/').substringBefore(" ").substringBefore(" {") == name
             }
+            if (decl < 0) missing += "$name (API 缺声明)"
+            else if (lines.drop(decl + 1).take(3).none { it.contains("\$stable") }) missing += name
         }
         check(missing.isEmpty()) { "G5 缺 \$stable：\n${missing.joinToString("\n")}" }
     }

@@ -39,8 +39,8 @@ internal object WDButtonContractRule {
             .toList()
     }
     fun hasBareValue(src: String): Boolean =
-        Regex("Color\(0x[0-9A-Fa-f]+\)").containsMatchIn(src) ||
-            Regex("(^|[^A-Za-z0-9_.])[0-9]+(\.[0-9]+)?\.(dp|sp|em)\b").containsMatchIn(src)
+        Regex("""Color\(0x[0-9A-Fa-f]+\)""").containsMatchIn(src) ||
+            Regex("""(^|[^A-Za-z0-9_.])[0-9]+(\.[0-9]+)?\.(dp|sp|em)\b""").containsMatchIn(src)
 }
 
 class WDButtonSignatureTest {
@@ -48,7 +48,7 @@ class WDButtonSignatureTest {
 
     @Test fun frozenSignature13Params() {
         assertEquals(WDButtonContractRule.FROZEN_PARAMS, WDButtonContractRule.signatureParams(src))
-        assertEquals(1, Regex("public fun WDButton\(").findAll(src).count())
+        assertEquals(1, Regex("""public fun WDButton\(""").findAll(src).count())
     }
 
     @Test fun enumSixVariantsThreeSizes() {

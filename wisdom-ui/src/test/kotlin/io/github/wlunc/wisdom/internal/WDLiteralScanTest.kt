@@ -12,9 +12,9 @@ import java.io.File
  * 这里不依赖 Gradle/Compose，可在 JVM 单测环境直接跑。
  */
 internal object WDLiteralScanRule {
-    private val BARE_COLOR = Regex("Color\(0x[0-9A-Fa-f]+\)")
-    private val BARE_HEX = Regex("#[0-9A-Fa-f]{6}\b")
-    private val BARE_DP_SP_EM = Regex("(?<![A-Za-z0-9_.])\d+(?:\.\d+)?\.(?:dp|sp|em)\b")
+    private val BARE_COLOR = Regex("""Color\(0x[0-9A-Fa-f]+\)""")
+    private val BARE_HEX = Regex("""#[0-9A-Fa-f]{6}\b""")
+    private val BARE_DP_SP_EM = Regex("""(?<![A-Za-z0-9_.])\d+(?:\.\d+)?\.(?:dp|sp|em)\b""")
     private val G2_EXCLUDED = Regex("(^|/)foundation/generated/")
 
     fun isExcluded(relativePath: String): Boolean =

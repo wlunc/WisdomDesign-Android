@@ -31,6 +31,13 @@ internal object WDIconContractRule {
             .filter { it.isNotEmpty() && !it.startsWith("public fun") && !it.startsWith("@") }
             .toList()
     }
+    /** 只看代码行：注释里的反模式说明不应触发静态断言。 */
+    fun codeLines(src: String): List<String> = src
+        .replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), "")
+        .lineSequence()
+        .map { it.substringBefore("//").trim() }
+        .filter { it.isNotEmpty() }
+        .toList()
 }
 
 class WDIconSignatureTest {
@@ -38,7 +45,7 @@ class WDIconSignatureTest {
 
     @Test fun frozenSignature5Params() {
         assertEquals(WDIconContractRule.FROZEN_PARAMS, WDIconContractRule.signatureParams(src))
-        assertEquals(1, Regex("public fun WDIcon\(").findAll(src).count())
+        assertEquals(1, Regex("""public fun WDIcon\(""").findAll(src).count())
     }
 
     @Test fun injectionAndMissingPlaceholder() {
@@ -48,7 +55,8 @@ class WDIconSignatureTest {
     }
 
     @Test fun noDoubleMirror() {
-        assertFalse("scale(-1f) double-mirror ban", src.contains("scale(-1f)"))
+        assertFalse("scale(-1f) double-mirror ban",
+            WDIconContractRule.codeLines(src).any { it.contains("scale(-1f)") })
         assertTrue("autoMirror must be documented", src.contains("autoMirror"))
     }
 

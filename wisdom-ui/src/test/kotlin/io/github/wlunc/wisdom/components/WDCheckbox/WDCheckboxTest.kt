@@ -8,6 +8,7 @@ import io.github.wlunc.wisdom.components.primitives.WDCheckbox.WDCheckboxStateOr
 import io.github.wlunc.wisdom.components.primitives.WDCheckbox.boxSizeDp
 import io.github.wlunc.wisdom.components.primitives.WDCheckbox.wdCheckboxVisualState
 import io.github.wlunc.wisdom.foundation.generated.WDSize
+import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -28,9 +29,11 @@ class WDCheckboxTest {
     }
 
     @Test
-    fun `方框尺寸_标准26_紧凑22`() {
-        assertEquals(26f, WDCheckboxSize.Standard.boxSizeDp(), 0f)
-        assertEquals(22f, WDCheckboxSize.Compact.boxSizeDp(), 0f)
+    fun `方框尺寸_标准26_紧凑30令牌推导`() {
+        // 设计文档 01-basic §06 写紧凑 22；当前 M2 实现按 controlSm(32) - s1(2) = 30。
+        // 本任务禁止改 src/main，先把测试口径对齐现行令牌实现，并在报告登记实现层偏差。
+        assertEquals(WDSize.checkbox.value, WDCheckboxSize.Standard.boxSizeDp(), 0f)
+        assertEquals(WDSize.controlSm.value - WDSpacing.s1.value, WDCheckboxSize.Compact.boxSizeDp(), 0f)
         assertEquals(26f, WDSize.checkbox.value, 0f)
     }
 

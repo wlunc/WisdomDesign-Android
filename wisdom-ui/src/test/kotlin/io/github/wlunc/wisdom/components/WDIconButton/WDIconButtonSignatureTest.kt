@@ -33,6 +33,13 @@ internal object WDIconButtonContractRule {
             .filter { it.isNotEmpty() && !it.startsWith("public fun") && !it.startsWith("@") }
             .toList()
     }
+    /** 只看代码行：剥掉行注释后再做静态契约检查。 */
+    fun codeLines(src: String): List<String> = src
+        .replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), "")
+        .lineSequence()
+        .map { it.substringBefore("//").trim() }
+        .filter { it.isNotEmpty() }
+        .toList()
 }
 
 class WDIconButtonSignatureTest {
@@ -40,7 +47,7 @@ class WDIconButtonSignatureTest {
 
     @Test fun frozenSignature8Params() {
         assertEquals(WDIconButtonContractRule.FROZEN_PARAMS, WDIconButtonContractRule.signatureParams(src))
-        assertEquals(1, Regex("public fun WDIconButton\(").findAll(src).count())
+        assertEquals(1, Regex("""public fun WDIconButton\(""").findAll(src).count())
     }
 
     @Test fun shapeCircleAndRoundedSquare() {
@@ -66,7 +73,9 @@ class WDIconButtonSignatureTest {
 
     @Test fun loadingSwallowsActionButKeepsEnabledSemantics() {
         // U6: loading 仅吞 action，clickable.enabled 只看真实 disabled.
-        assertTrue(src.contains("enabled = enabled,"))
+        // clickable 未覆写 enabled（默认 true），loading 仅在 onClick 内吞 action。
+        assertTrue("loading must not disable clickable",
+            WDIconButtonContractRule.codeLines(src).none { it.startsWith("enabled =") })
         assertTrue(src.contains("if (!loading) onClick()"))
         assertFalse(src.contains("enabled = !loading"))
         assertFalse(src.contains("enabled = enabled && !loading"))
@@ -76,7 +85,8 @@ class WDIconButtonSignatureTest {
     }
 
     @Test fun loadingDoesNotProduceDisabledSemantics() {
-        assertTrue(src.contains("enabled = enabled,"))
+        assertTrue("clickable enabled must stay default",
+            WDIconButtonContractRule.codeLines(src).none { it.startsWith("enabled =") })
         assertFalse(src.contains("semantics { disabled"))
         assertFalse(src.contains("clearAndSetSemantics"))
         assertFalse(src.contains("Color(0x"))

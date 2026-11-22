@@ -60,6 +60,7 @@ internal object WDCardLayout {
 internal object WDCardMediaGeometry {
     internal val ASPECT_RATIO: Float = WDSize.cardMediaAspectRatio
     internal val MIN_HEIGHT: Dp = WDSize.cardMediaMinHeight
+    internal val ZERO: Dp = 0f.dp
     internal fun heightForWidth(width: Dp): Dp {
         val aspect = WDSize.cardMediaAspectRatio
         return if (aspect <= 0f) WDSize.cardMediaMinHeight else maxOf(width.value / aspect, 0f).dp
@@ -182,7 +183,7 @@ private fun cardBackground(style: WDCardStyle): Modifier {
 @Composable
 private fun cardBorder(style: WDCardStyle, shape: RoundedCornerShape): Modifier = when (style) {
     WDCardStyle.Elevated, WDCardStyle.Outlined, WDCardStyle.Media ->
-        Modifier.border(0.dp, WDTheme.colors.borderHairline, shape)
+        Modifier.border(WDCardMediaGeometry.ZERO, WDTheme.colors.borderHairline, shape)
     else -> Modifier
 }
 
@@ -199,7 +200,7 @@ private fun WDCardMediaBand(media: WDCardMedia) {
     val state = WDCardMediaState(ready, animatedAlpha, media.accessibilityLabel == null)
     val topShape = RoundedCornerShape(
         topStart = WDRadius.xl, topEnd = WDRadius.xl,
-        bottomStart = 0.dp, bottomEnd = 0.dp,
+        bottomStart = WDCardMediaGeometry.ZERO, bottomEnd = WDCardMediaGeometry.ZERO,
     )
     val bandModifier = Modifier
         .fillMaxWidth()

@@ -24,4 +24,4 @@ REL_N="$(count_preview "$RELEASE")"
 DBG_N="$(count_preview "$DEBUG")"
 if [[ "$REL_N" -ne 0 ]]; then echo "[G8][FAIL] release AAR 含 Preview 类文件计数=$REL_N" >&2; exit 1; fi
 if [[ "$DBG_N" -le 0 ]]; then echo "[G8][FAIL] debug AAR 正例缺失：Preview 类文件计数=$DBG_N" >&2; exit 1; fi
-echo "[G8] PASS：release Preview=0 且 debug Preview=$DBG_N（正负例均成立）"
+echo "[G8] PASS: release Preview=0 and debug Preview=${DBG_N} (both cases verified)"
