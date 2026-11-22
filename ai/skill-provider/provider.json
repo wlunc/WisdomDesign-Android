@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "id": "android",
+  "displayName": "WisdomDesign Android (Jetpack Compose)",
+  "library": "WisdomUI",
+  "libraryVersion": "1.0.0-SNAPSHOT",
+  "source": {
+    "repository": "https://github.com/wlunc/WisdomDesign-Android",
+    "commit": "3656d6ff8ae83cfd07166dd7fe85db489ef61110",
+    "dirty": true,
+    "contentHash": "d29aa4e82be8ecce20a3d85f49d9aaa3fcf1246995fa8dc9a1aad1c31270bb7b"
+  },
+  "adapters": {
+    "api": "api/cards/index.json",
+    "tokens": "tokens/README.md",
+    "templates": "templates/",
+    "verify": "verification.json"
+  },
+  "capabilities": "capabilities.json",
+  "apiCards": "api/cards/index.json",
+  "status": {
+    "effective": "experimental",
+    "declared": "experimental",
+    "reason": "17 cards = 11 primitives + 6 foundation entries; 26 components spec-only; 0 unsupported; evidence discovered; template static checks passed; native compile not-run; UI matrix not-run.",
+    "evidenceRefs": [
+      "api/cards/index.json",
+      "capabilities.json",
+      "verification.json"
+    ],
+    "computedAtBuild": true
+  },
+  "unsupportedBehavior": {
+    "onMissingComponent": "spec-only",
+    "onMissingApiCard": "spec-only",
+    "onMissingTemplate": "fail-with-guidance",
+    "onIncompatibleVersion": "fail-build",
+    "forbidden": [
+      "fabricate-api",
+      "fake-verified",
+      "bypass-test",
+      "cross-repo-write"
+    ]
+  },
+  "writeBoundary": {
+    "defaultReadOnlyPlatformRepos": true,
+    "allowedGeneratedPaths": [
+      "android/ai/skill-provider/"
+    ],
+    "requiresOwnerApprovalForPlatformWrites": true
+  }
+}

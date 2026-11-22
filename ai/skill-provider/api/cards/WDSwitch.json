@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDSwitch",
+  "canonicalParam": "on",
+  "symbol": "io.github.wlunc.wisdom.components.primitives.WDSwitch",
+  "signature": "public fun WDSwitch( on: Boolean, onCheckedChange: (Boolean) -> Unit, label: String? = null, modifier: Modifier = Modifier, description: String? = null, size: WDSwitchSize = WDSwitchSize.Standard, ) {",
+  "callShape": "WDSwitch(on = enabled, onCheckedChange = {})",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/primitives/WDSwitch/WDSwitch.kt#L95 · public Composable declaration",
+    "android/wisdom-ui/api/wisdom-ui.api#L194 · ABI baseline captured; component symbols not yet present"
+  ],
+  "limitations": [
+    "Component symbols are absent from the current ABI baseline (last commit 97c9425 (2026-10-07); M2 apiDump not run); source declaration only, compilation not executed in this task.",
+    "Overloads/default arguments are Kotlin source facts; binary ABI cannot prove Composable source shape.",
+    "Additional public overload: WDSwitch(on,onCheckedChange,label,modifier,description,size,enabled,loading=false); the primary card records the frozen 6-parameter signature."
+  ]
+}

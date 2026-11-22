@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDDivider",
+  "symbol": "io.github.wlunc.wisdom.components.primitives.WDDivider",
+  "signature": "public fun WDDivider( style: WDDividerStyle = WDDividerStyle.Full, modifier: Modifier = Modifier, ) {",
+  "callShape": "WDDivider()",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/primitives/WDDivider/WDDivider.kt#L25 · public Composable declaration",
+    "android/wisdom-ui/api/wisdom-ui.api#L194 · ABI baseline captured; component symbols not yet present"
+  ],
+  "limitations": [
+    "Component symbols are absent from the current ABI baseline (last commit 97c9425 (2026-10-07); M2 apiDump not run); source declaration only, compilation not executed in this task."
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "groups": {
+    "runtime": {
+      "status": "supported",
+      "evidence": "discovered",
+      "sourceRefs": [
+        "android/wisdom-ui/build.gradle.kts#L12 · build config",
+        "android/wisdom-ui/build.gradle.kts#L15 · build config",
+        "android/gradle/libs.versions.toml#L6 · version catalog",
+        "android/wisdom-ui/api/wisdom-ui.api#L194 · ABI baseline"
+      ],
+      "values": {
+        "compileSdk": 36,
+        "minSdk": 24,
+        "agp": "8.13.2",
+        "kotlin": "2.4.20",
+        "composeBom": "2026.06.01",
+        "composeCompiler": "org.jetbrains.kotlin.plugin.compose",
+        "jvmTarget": "17",
+        "namespace": "io.github.wlunc.wisdom",
+        "artifact": "io.github.wlunc.wisdom:wisdom-ui:1.0.0-SNAPSHOT"
+      },
+      "notVerified": [
+        "native compile and runtime behavior in this task"
+      ]
+    },
+    "navigation": {
+      "status": "not-verified",
+      "evidence": "contract-only",
+      "sourceRefs": [
+        "wisdomdesign/ai/skill/evaluation/golden-matrix.json#L131 · required platform check"
+      ],
+      "values": {
+        "systemBack": "spec-only",
+        "predictiveBack": "spec-only"
+      },
+      "notVerified": [
+        "no BackHandler or predictive-back implementation in this provider"
+      ]
+    },
+    "layout": {
+      "status": "partial",
+      "evidence": "discovered",
+      "sourceRefs": [
+        "android/wisdom-ui/build.gradle.kts#L205 · WindowInsets whitelist task",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/layout/WDTouchTarget.kt#L20 · touch target implementation",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/layout/WDLayout.kt#L19 · density value object"
+      ],
+      "values": {
+        "windowInsets": "whitelisted gate only; no public WisdomUI component API",
+        "ime": "spec-only; no imePadding API card",
+        "touchTarget": "48dp via wdTouchTarget with 44dp visible row",
+        "density": "WDLayoutDensity.Comfortable|Compact"
+      },
+      "notVerified": [
+        "IME behavior",
+        "inset consumption at runtime"
+      ]
+    },
+    "typography": {
+      "status": "partial",
+      "evidence": "discovered",
+      "sourceRefs": [
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/generated/WDTokens.kt#L393 · font-scale breakpoint",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/typography/WDTextMetrics.kt#L10 · type-scale conversion",
+        "android/wisdom-ui/api/wisdom-ui.api#L180 · ABI type scale"
+      ],
+      "values": {
+        "fontScaleBreakpoint": 1.3,
+        "typeScale": "WDType 12 styles via WDTextStyle.toTextStyle()",
+        "lineBox": "max(design box x scale, natural) per frozen Android rule"
+      },
+      "notVerified": [
+        "fontScale 1.3 rendering matrix",
+        "long/short CJK natural line-box measurement"
+      ]
+    },
+    "input": {
+      "status": "partial",
+      "evidence": "discovered",
+      "sourceRefs": [
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/primitives/WDTextField/WDTextField.kt#L184 · BasicTextField state-hoisting input"
+      ],
+      "values": {
+        "stateHoisting": "text: String + onValueChange: (String) -> Unit",
+        "keyboard": "KeyboardOptions/KeyboardActions passthrough",
+        "focus": "MutableInteractionSource and onFocusChanged hook"
+      },
+      "notVerified": [
+        "IME overlay and selection behavior",
+        "keyboard interaction matrix"
+      ]
+    },
+    "accessibility": {
+      "status": "partial",
+      "evidence": "discovered",
+      "sourceRefs": [
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/accessibility/WDSemantics.kt#L10 · semantics join",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/accessibility/WDAnnouncer.kt#L40 · TalkBack announcement path",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/accessibility/WDHaptics.kt#L42 · haptic platform path",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/generated/WDTokens.kt#L393 · large-text breakpoint"
+      ],
+      "values": {
+        "talkBack": "Partial: semantics roles/labels/stateDescription plus View.announceForAccessibility; no TalkBack UI matrix executed",
+        "screenReader": "spec-only until UI matrix",
+        "largeText": "fontScale=1.3 breakpoint, runtime unverified"
+      },
+      "notVerified": [
+        "TalkBack focus order/labels matrix",
+        "assertive announcement behavior"
+      ]
+    },
+    "rendering": {
+      "status": "partial",
+      "evidence": "discovered",
+      "sourceRefs": [
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/theme/WDEffectsBudget.kt#L14 · effects budget",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/theme/WDTheme.kt#L73 · theme budget injection",
+        "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/primitives/WDBadge/WDBadge.kt#L127 · gradient brush usage"
+      ],
+      "values": {
+        "effectsBudget": "allowBlur=true, blurBudget=1, allowAmbientAnimation=true",
+        "glass": "surfaceGlass/surfaceGlassStrong token colors, no system blur capability resolution",
+        "android12Plus": "not-verified",
+        "downgrade": "budget injection only"
+      },
+      "notVerified": [
+        "Android 12+ blur capability and downgrade behavior",
+        "effect quota runtime enforcement"
+      ]
+    },
+    "verification": {
+      "status": "not-verified",
+      "evidence": "contract-only",
+      "sourceRefs": [
+        "android/wisdom-ui/build.gradle.kts#L291 · available gate task",
+        "wisdomdesign/ai/skill/evaluation/golden-matrix.json#L101 · frozen verification commands"
+      ],
+      "values": {
+        "availableCommands": [
+          "./gradlew :wisdom-ui:apiCheck :wisdom-ui:assembleRelease :wisdom-ui:testDebugUnitTest",
+          "./gradlew :wisdom-ui:apiDump && git diff --exit-code -- wisdom-ui/api/wisdom-ui.api",
+          "./gradlew wisdomGate"
+        ]
+      },
+      "notVerified": [
+        "native compile",
+        "unit tests",
+        "ABI drift run",
+        "screenshot/UI matrix",
+        "consumer demo",
+        "design review"
+      ]
+    }
+  },
+  "componentCoverage": {
+    "specOnly": [
+      "WDListSection",
+      "WDToast",
+      "WDBanner",
+      "WDEmptyState",
+      "WDProgressRing",
+      "WDAlert",
+      "WDSkeleton",
+      "WDActionSheet",
+      "WDBottomSheet",
+      "WDSearchField",
+      "WDSlider",
+      "WDStepper",
+      "WDChip",
+      "WDAvatarStack",
+      "WDSegmentedControl",
+      "WDFormRow",
+      "WDNavigationBar",
+      "WDTabBar",
+      "WDFAB",
+      "WDPicker",
+      "WDDatePicker",
+      "WDRadio",
+      "WDPullRefresh",
+      "WDAssigneePicker",
+      "WDProgressBar",
+      "WDToolbar"
+    ],
+    "experimental": [
+      "WDButton",
+      "WDIconButton",
+      "WDTextField",
+      "WDSwitch",
+      "WDCheckbox",
+      "WDBadge",
+      "WDAvatar",
+      "WDDivider",
+      "WDCard",
+      "WDListRow",
+      "WDIcon",
+      "WDTheme",
+      "WDSemantics",
+      "WDHaptics",
+      "WDAnnouncer",
+      "WDLayout",
+      "WDMotionScale"
+    ],
+    "verified": [],
+    "unsupported": []
+  }
+}

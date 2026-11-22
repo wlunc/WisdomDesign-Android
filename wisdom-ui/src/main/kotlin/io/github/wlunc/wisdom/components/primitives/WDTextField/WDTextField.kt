@@ -13,16 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,7 +28,6 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
-import kotlinx.coroutines.flow.collect
 import io.github.wlunc.wisdom.foundation.generated.WDColors
 import io.github.wlunc.wisdom.foundation.generated.WDRadius
 import io.github.wlunc.wisdom.foundation.generated.WDSize
@@ -214,28 +209,20 @@ public fun WDTextField(
     val focused by source.collectIsFocusedAsState()
     val colors = WDTheme.colors
     val state = wdTextFieldVisualState(enabled, focused, errorText != null, readOnly)
-    val fieldState = remember { TextFieldState(text) }
-    LaunchedEffect(fieldState) {
-        snapshotFlow { fieldState.text.toString() }.collect { value -> onValueChange(value) }
-    }
-    LaunchedEffect(text) {
-        if (fieldState.text.toString() != text) {
-            fieldState.edit { replace(0, length, text) }
-        }
-    }
-    val inputTransformation = remember(characterLimit) {
-        if (characterLimit != null) InputTransformation.maxLength(characterLimit) else InputTransformation.Companion
-    }
 
     BasicTextField(
-        state = fieldState,
-        inputTransformation = inputTransformation,
+        value = text,
+        onValueChange = { newValue ->
+            onValueChange(
+                if (characterLimit != null && newValue.length > characterLimit) newValue.take(characterLimit) else newValue,
+            )
+        },
         modifier = modifier.semantics { if (errorText != null) error(errorText) },
         enabled = enabled,
         readOnly = readOnly,
         textStyle = WDType.body.toTextStyle().copy(color = colors.textPrimary),
         keyboardOptions = keyboardOptions,
-        keyboardActions = if (onSubmit != null) keyboardActions.copy(onDone = { onSubmit() }) else keyboardActions,
+        keyboardActions = if (onSubmit != null) KeyboardActions(onDone = { onSubmit() }) else keyboardActions,
         singleLine = singleLine,
         maxLines = maxLines,
         visualTransformation = visualTransformation,

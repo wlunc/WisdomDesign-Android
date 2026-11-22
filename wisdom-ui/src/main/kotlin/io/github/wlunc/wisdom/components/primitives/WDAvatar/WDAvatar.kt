@@ -88,8 +88,7 @@ public fun WDAvatar(
                     BasicText(
                         text = text,
                         modifier = Modifier.clearAndSetSemantics {},
-                        style = WDAvatarGeometry.initialsTextStyle(size),
-                        color = foreground,
+                        style = WDAvatarGeometry.initialsTextStyle(size).copy(color = foreground),
                         maxLines = AVATAR_MAX_LINES,
                         softWrap = false,
                     )
@@ -152,8 +151,7 @@ private fun PhotoContent(
         BasicText(
             text = fallbackLabel,
             modifier = Modifier.clearAndSetSemantics {},
-            style = androidx.compose.ui.text.TextStyle.Default,
-            color = foreground,
+            style = androidx.compose.ui.text.TextStyle.Default.copy(color = foreground),
             maxLines = AVATAR_MAX_LINES,
         )
     } else {

@@ -8,7 +8,7 @@ import io.github.wlunc.wisdom.foundation.generated.WDIconName
  * 库内零资源零网络：图片是否就绪由调用方判定；图未就绪时直接构造 label/icon 形态，不画占位帧。
  * 相等语义只看「有没有照片」+ 回退文字/图标，不比较照片位图内容。
  */
-public sealed class WDAvatarValue internal constructor(
+public sealed class WDAvatarValue private constructor(
     internal val icon: WDIconName?,
     internal val label: String?,
     internal val hasPhoto: Boolean,
@@ -25,6 +25,8 @@ public sealed class WDAvatarValue internal constructor(
         label: String?,
         icon: WDIconName?,
     ) : WDAvatarValue(icon, label, true)
+
+    private class EmptyValue : WDAvatarValue(null, null, false)
 
     public companion object {
         public fun icon(icon: WDIconName): WDAvatarValue = IconValue(icon)
@@ -45,6 +47,6 @@ public sealed class WDAvatarValue internal constructor(
         ): WDAvatarValue = if (image != null) photo(image, label, icon) else fallback(icon, label)
 
         internal fun fallback(icon: WDIconName?, label: String?): WDAvatarValue =
-            if (label != null) Label(label) else if (icon != null) IconValue(icon) else WDAvatarValue(null, null, false)
+            if (label != null) Label(label) else if (icon != null) IconValue(icon) else EmptyValue()
     }
 }

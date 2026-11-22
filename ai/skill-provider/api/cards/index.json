@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "evidencePolicy": "provider/status-policy.md",
+  "coverage": {
+    "apiCards": 17,
+    "componentCards": 11,
+    "foundationEntryCards": 6,
+    "specOnlyComponents": 26,
+    "unsupportedComponents": 0,
+    "verifiedComponents": 0
+  },
+  "cards": [
+    {
+      "component": "WDButton",
+      "path": "api/cards/WDButton.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDIconButton",
+      "path": "api/cards/WDIconButton.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDTextField",
+      "path": "api/cards/WDTextField.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDSwitch",
+      "path": "api/cards/WDSwitch.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDCheckbox",
+      "path": "api/cards/WDCheckbox.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDBadge",
+      "path": "api/cards/WDBadge.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDAvatar",
+      "path": "api/cards/WDAvatar.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDDivider",
+      "path": "api/cards/WDDivider.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDCard",
+      "path": "api/cards/WDCard.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDListRow",
+      "path": "api/cards/WDListRow.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDIcon",
+      "path": "api/cards/WDIcon.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDTheme",
+      "path": "api/cards/WDTheme.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDSemantics",
+      "path": "api/cards/WDSemantics.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDHaptics",
+      "path": "api/cards/WDHaptics.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDAnnouncer",
+      "path": "api/cards/WDAnnouncer.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDLayout",
+      "path": "api/cards/WDLayout.json",
+      "evidence": "discovered"
+    },
+    {
+      "component": "WDMotionScale",
+      "path": "api/cards/WDMotionScale.json",
+      "evidence": "discovered"
+    }
+  ],
+  "note": "17 cards = 11 primitives + 6 foundation entries; 26 design components are spec-only; 0 unsupported. ABI baseline last committed 97c9425 (2026-10-07) contains 0 component symbols, so cards are source-primary and no native compile was executed."
+}

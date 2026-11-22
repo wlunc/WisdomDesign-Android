@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDTheme",
+  "symbol": "io.github.wlunc.wisdom.foundation.theme.WDTheme",
+  "signature": "public fun WDTheme( darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit, ) {",
+  "callShape": "WDTheme { content() }",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/theme/WDTheme.kt#L51 · public declaration",
+    "android/wisdom-ui/api/wisdom-ui.api#L202 · ABI baseline"
+  ],
+  "limitations": [
+    "Source-level declaration; no example-compiled or template-verified evidence in this task."
+  ]
+}

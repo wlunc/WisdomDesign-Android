@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -24,7 +25,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.roundToPx
 import io.github.wlunc.wisdom.foundation.accessibility.WDSemantics
 import io.github.wlunc.wisdom.foundation.accessibility.rememberWDHaptics
 import io.github.wlunc.wisdom.foundation.generated.WDComponent
@@ -152,7 +152,7 @@ private fun WDSwitchImpl(
         on -> colors.textOnDark
         else -> colors.surfaceCardSolid
     }
-    val combined = WDSemantics.join(", ", label, description)
+    val combined = listOfNotNull(label, description).joinToString(", ").ifEmpty { null }
 
     Row(
         modifier = modifier
@@ -166,7 +166,13 @@ private fun WDSwitchImpl(
                     }
                 },
             )
-            .semantics { stateDescription = combined }
+            .then(
+                if (combined != null) {
+                    Modifier.semantics { stateDescription = combined }
+                } else {
+                    Modifier
+                },
+            )
             .wdTouchTarget(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(WDSpacing.s3),

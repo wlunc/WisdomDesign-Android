@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -105,7 +104,7 @@ public fun WDButton(
             .wdTouchTarget()
             .clickable(
                 interactionSource = source,
-                indication = ripple(),
+                indication = null,
                 enabled = enabled,
                 onClickLabel = onClickLabel,
                 role = role,
@@ -160,10 +159,9 @@ public fun WDButton(
                 text = text,
                 // loading 保留原标签供读屏（alpha=0f 占位 / 不移除节点）.
                 modifier = if (loading) Modifier.alpha(0f) else Modifier,
-                color = resolvedContent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = textStyle,
+                style = textStyle.copy(color = resolvedContent),
             )
             if (trailingIcon != null) {
                 Box(Modifier.size(WDSize.iconMd), contentAlignment = Alignment.Center) { trailingIcon() }

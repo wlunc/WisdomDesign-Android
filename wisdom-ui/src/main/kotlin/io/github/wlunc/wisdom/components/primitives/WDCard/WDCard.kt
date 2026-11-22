@@ -25,8 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.drawscope.drawImage
-import androidx.compose.ui.graphics.drawscope.drawRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -35,9 +33,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import io.github.wlunc.wisdom.foundation.accessibility.rememberWDHaptics
 import io.github.wlunc.wisdom.foundation.generated.WDComponent
 import io.github.wlunc.wisdom.foundation.generated.WDElevation
+import io.github.wlunc.wisdom.foundation.generated.WDElevationSpec
 import io.github.wlunc.wisdom.foundation.generated.WDMotion
 import io.github.wlunc.wisdom.foundation.generated.WDRadius
 import io.github.wlunc.wisdom.foundation.generated.WDSize
@@ -58,7 +58,7 @@ internal object WDCardLayout {
 
 /** A-13 媒体带几何。width/aspect 受 minHeight 保护。 */
 internal object WDCardMediaGeometry {
-    internal const val ASPECT_RATIO: Float = WDSize.cardMediaAspectRatio
+    internal val ASPECT_RATIO: Float = WDSize.cardMediaAspectRatio
     internal val MIN_HEIGHT: Dp = WDSize.cardMediaMinHeight
     internal fun heightForWidth(width: Dp): Dp {
         val aspect = WDSize.cardMediaAspectRatio
@@ -136,15 +136,16 @@ public fun WDCard(
         WDCardStyle.Elevated, WDCardStyle.Media -> WDElevation.level1
         else -> WDElevation.level0
     }
+    val pressedOverlayColor = WDTheme.colors.fillPressed
     val cardModifier = modifier
-        .shadow(elevation = elevation, shape = shape)
+        .wdElevation(elevation, shape)
         .clip(shape)
         .then(cardBackground(effectiveStyle))
         .then(cardBorder(effectiveStyle, shape))
         .then(clickableModifier)
         .drawBehind {
             val overlay = visual.overlayAlpha
-            if (overlay > 0f) drawRect(color = WDTheme.colors.fillPressed, alpha = overlay)
+            if (overlay > 0f) drawRect(color = pressedOverlayColor, alpha = overlay)
         }
         .alpha(visual.contentAlpha)
         .heightIn(min = WDCardLayout.minCardHeight(WDTheme.layout, hasMedia))
@@ -155,6 +156,17 @@ public fun WDCard(
         Box(modifier = Modifier.fillMaxWidth().padding(WDTheme.layout.cardPadding)) { content() }
     }
 }
+
+private fun Modifier.wdElevation(spec: WDElevationSpec, shape: androidx.compose.ui.graphics.Shape): Modifier =
+    spec.layers.fold(this) { acc, layer ->
+        acc.shadow(
+            elevation = layer.blur,
+            shape = shape,
+            clip = false,
+            ambientColor = layer.color,
+            spotColor = layer.color,
+        )
+    }
 
 @Composable
 private fun cardBackground(style: WDCardStyle): Modifier {
@@ -170,7 +182,7 @@ private fun cardBackground(style: WDCardStyle): Modifier {
 @Composable
 private fun cardBorder(style: WDCardStyle, shape: RoundedCornerShape): Modifier = when (style) {
     WDCardStyle.Elevated, WDCardStyle.Outlined, WDCardStyle.Media ->
-        Modifier.border(Dp.Zero, WDTheme.colors.borderHairline, shape)
+        Modifier.border(0.dp, WDTheme.colors.borderHairline, shape)
     else -> Modifier
 }
 
@@ -187,7 +199,7 @@ private fun WDCardMediaBand(media: WDCardMedia) {
     val state = WDCardMediaState(ready, animatedAlpha, media.accessibilityLabel == null)
     val topShape = RoundedCornerShape(
         topStart = WDRadius.xl, topEnd = WDRadius.xl,
-        bottomStart = Dp.Zero, bottomEnd = Dp.Zero,
+        bottomStart = 0.dp, bottomEnd = 0.dp,
     )
     val bandModifier = Modifier
         .fillMaxWidth()

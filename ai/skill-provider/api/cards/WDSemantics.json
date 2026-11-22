@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDSemantics",
+  "symbol": "io.github.wlunc.wisdom.foundation.accessibility.WDSemantics.join",
+  "signature": "public fun join(separator: String, vararg parts: String): String =",
+  "callShape": "WDSemantics.join(\", \", label, value)",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/accessibility/WDSemantics.kt#L10 · public declaration"
+  ],
+  "limitations": [
+    "Source-level declaration; no example-compiled or template-verified evidence in this task.",
+    "Symbol is absent from the ABI baseline (last commit 97c9425 (2026-10-07)); source declaration only."
+  ]
+}

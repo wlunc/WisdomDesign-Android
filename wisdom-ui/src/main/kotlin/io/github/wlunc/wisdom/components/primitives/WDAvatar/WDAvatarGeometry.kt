@@ -2,6 +2,7 @@ package io.github.wlunc.wisdom.components.primitives.WDAvatar
 
 import androidx.compose.runtime.Immutable
 import io.github.wlunc.wisdom.foundation.generated.WDSize
+import io.github.wlunc.wisdom.foundation.typography.toTextStyle
 
 /** A-11 回退链结果；JVM 可测，不持有 Compose 状态。 */
 @Immutable
@@ -24,12 +25,7 @@ internal object WDAvatarGeometry {
             WDAvatarSize.Md -> io.github.wlunc.wisdom.foundation.generated.WDType.caption1
             WDAvatarSize.Lg -> io.github.wlunc.wisdom.foundation.generated.WDType.footnote
             WDAvatarSize.Xl -> io.github.wlunc.wisdom.foundation.generated.WDType.subheadline
-        }.let { io.github.wlunc.wisdom.foundation.typography.WDTextStyle(
-            size = it.size,
-            lineHeight = it.lineHeight,
-            weight = it.weight,
-            letterSpacing = it.letterSpacing,
-        ).toTextStyle() }
+        }.toTextStyle()
 
     /** 硬顺序：photo → label → icon → empty。 */
     internal fun resolve(value: WDAvatarValue): WDAvatarResolved = when {

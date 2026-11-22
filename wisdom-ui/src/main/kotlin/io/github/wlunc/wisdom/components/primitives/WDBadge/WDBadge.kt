@@ -57,8 +57,7 @@ private fun StatusCapsule(label: String, variant: WDBadgeVariant, modifier: Modi
             .background(background)
             .padding(horizontal = STATUS_PADDING_TOKEN)
             .clearAndSetSemantics {},
-        style = badgeTextStyle(fontSize),
-        color = textColor,
+        style = badgeTextStyle(fontSize).copy(color = textColor),
         maxLines = BADGE_MAX_LINES,
         softWrap = false,
     )
@@ -77,8 +76,7 @@ private fun CountCapsule(count: Int, modifier: Modifier) {
             .border(COUNT_STROKE_TOKEN, WDTheme.colors.textOnDark, CircleShape)
             .padding(horizontal = COUNT_PADDING_TOKEN)
             .clearAndSetSemantics {},
-        style = badgeTextStyle(captionSize()).copy(textAlign = TextAlign.Center),
-        color = WDTheme.colors.textOnDark,
+        style = badgeTextStyle(captionSize()).copy(textAlign = TextAlign.Center, color = WDTheme.colors.textOnDark),
         maxLines = BADGE_MAX_LINES,
         softWrap = false,
     )
@@ -118,12 +116,12 @@ private fun captionSize(): TextUnit = io.github.wlunc.wisdom.foundation.generate
 
 @Composable
 private fun badgeTextStyle(fontSize: TextUnit): androidx.compose.ui.text.TextStyle =
-    io.github.wlunc.wisdom.foundation.typography.WDTextStyle(
-        size = fontSize,
+    androidx.compose.ui.text.TextStyle(
+        fontSize = fontSize,
         lineHeight = fontSize,
-        weight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
         letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified,
-    ).toTextStyle()
+    )
 
 @Composable
 private fun countBrush(): androidx.compose.ui.graphics.Brush {

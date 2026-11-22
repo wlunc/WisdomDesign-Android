@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDHaptics",
+  "symbol": "io.github.wlunc.wisdom.foundation.accessibility.rememberWDHaptics",
+  "signature": "public fun rememberWDHaptics(): WDHaptics {",
+  "callShape": "val haptics = rememberWDHaptics()",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/accessibility/WDHaptics.kt#L27 · public declaration"
+  ],
+  "limitations": [
+    "Source-level declaration; no example-compiled or template-verified evidence in this task.",
+    "Symbol is absent from the ABI baseline (last commit 97c9425 (2026-10-07)); source declaration only."
+  ]
+}

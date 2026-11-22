@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDTextField",
+  "symbol": "io.github.wlunc.wisdom.components.primitives.WDTextField",
+  "signature": "public fun WDTextField( text: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, variant: WDTextFieldVariant = WDTextFieldVariant.Inset, placeholder: String? = null, supportingText: String? = null, errorText: String? = null, enabled: Boolean = true, readOnly: Boolean = false, singleLine: Boolean = false, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE, characterLimit: Int? = null, keyboardOptions: KeyboardOptions = KeyboardOptions.Default, keyboardAc…",
+  "callShape": "WDTextField(text = value, onValueChange = {}, label = \"Name\")",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/primitives/WDTextField/WDTextField.kt#L184 · public Composable declaration",
+    "android/wisdom-ui/api/wisdom-ui.api#L194 · ABI baseline captured; component symbols not yet present"
+  ],
+  "limitations": [
+    "Component symbols are absent from the current ABI baseline (last commit 97c9425 (2026-10-07); M2 apiDump not run); source declaration only, compilation not executed in this task.",
+    "Signature truncated at schema maxLength 500 for WDTextField; full declaration is in the Kotlin source."
+  ]
+}

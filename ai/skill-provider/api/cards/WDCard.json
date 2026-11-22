@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDCard",
+  "symbol": "io.github.wlunc.wisdom.components.primitives.WDCard",
+  "signature": "public fun WDCard( style: WDCardStyle = WDCardStyle.Elevated, modifier: Modifier = Modifier, media: WDCardMedia? = null, action: (() -> Unit)? = null, content: @Composable () -> Unit, ) {",
+  "callShape": "WDCard(content = {})",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/primitives/WDCard/WDCard.kt#L112 · public Composable declaration",
+    "android/wisdom-ui/api/wisdom-ui.api#L194 · ABI baseline captured; component symbols not yet present"
+  ],
+  "limitations": [
+    "Component symbols are absent from the current ABI baseline (last commit 97c9425 (2026-10-07); M2 apiDump not run); source declaration only, compilation not executed in this task.",
+    "Media style is an Android source-level increment; canonical WDCardStyle case set is four values."
+  ]
+}

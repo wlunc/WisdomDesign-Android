@@ -10,6 +10,7 @@ internal object WDBadgeGeometry {
     internal fun isVisible(value: WDBadgeValue?): Boolean = when (val content = value?.content) {
         is WDBadgeValue.Content.Count -> content.number > 0
         is WDBadgeValue.Content.Label, WDBadgeValue.Content.Dot -> true
+        null -> false
     }
 
     internal fun accessibilityText(value: WDBadgeValue?): String? = when (val content = value?.content) {

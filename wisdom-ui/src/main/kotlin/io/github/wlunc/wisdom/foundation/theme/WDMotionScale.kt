@@ -1,6 +1,6 @@
 package io.github.wlunc.wisdom.foundation.theme
 
-import androidx.compose.animation.core.MotionDurationScale
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.rememberCoroutineScope

@@ -9,7 +9,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.ripple
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -85,8 +84,7 @@ public fun WDIconButton(
             .wdTouchTarget()
             .clickable(
                 interactionSource = source,
-                indication = ripple(bounded = false),
-                enabled = enabled, // U6: 仅真实 disabled 传 false；loading 不标 disabled
+                indication = null,
                 role = Role.Button,
                 onClick = {
                     haptics.press()
