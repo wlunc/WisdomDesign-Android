@@ -6,11 +6,20 @@ import androidx.activity.compose.setContent
 import io.github.wlunc.wisdom.ai.skill.generated.AISkillTaskListSeed
 import io.github.wlunc.wisdom.ai.skill.generated.AISkillTaskUiState
 import io.github.wlunc.wisdom.ai.skill.generated.TaskListScreen
+import io.github.wlunc.wisdom.demo.theme.DemoLaunchCounter
 
-/** Minimal consumer for M3 native compile / state matrix verification. */
+/** Launcher Activity. Default launches the gallery; optional AI skill consumer kept for compatibility. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        DemoLaunchCounter.initialize(this)
+
+        val launchScreen = intent.getStringExtra(EXTRA_LAUNCH_SCREEN)
+        if (launchScreen != LAUNCH_SCREEN_AI_SKILL) {
+            setContent { DemoApp() }
+            return
+        }
+
         val stateName = intent.getStringExtra("state") ?: "content"
         val uiState = when (stateName) {
             "loading" -> AISkillTaskUiState.Loading
@@ -29,5 +38,10 @@ class MainActivity : ComponentActivity() {
                 onExit = { finish() },
             )
         }
+    }
+
+    private companion object {
+        const val EXTRA_LAUNCH_SCREEN = "io.github.wlunc.wisdom.demo.extra.LAUNCH_SCREEN"
+        const val LAUNCH_SCREEN_AI_SKILL = "ai-skill"
     }
 }

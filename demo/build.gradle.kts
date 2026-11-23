@@ -40,4 +40,13 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
     implementation(libs.activity.compose)
+
+    // t6（captain 授权追加）：androidTest 覆盖 iOS 14 条核心用例；版本随 composeBom（ui-test 1.11.4）。
+    androidTestImplementation(composeBom)
+    androidTestImplementation(project(":wisdom-ui"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestDebugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation(libs.junit)
 }
