@@ -8,6 +8,7 @@ activityCompose = "1.8.2"
 vanniktechPublish = "0.37.0"
 binaryCompatibility = "0.18.2"
 junit = "4.13.2"
+wisdom = "1.0.0-SNAPSHOT"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }

@@ -1,3 +1,53 @@
+public final class io/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lio/github/wlunc/wisdom/components/primitives/WDAvatar/WDAvatarValue;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/wlunc/wisdom/components/primitives/WDAvatar/WDAvatarValue;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/wlunc/wisdom/components/primitives/WDAvatar/WDAvatarValue;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lio/github/wlunc/wisdom/components/primitives/WDAvatar/WDAvatarValue;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerItem;
+	public static synthetic fun copy$default (Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerItem;Ljava/lang/String;Lio/github/wlunc/wisdom/components/primitives/WDAvatar/WDAvatarValue;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessibilityLabel ()Ljava/lang/String;
+	public final fun getAvatar ()Lio/github/wlunc/wisdom/components/primitives/WDAvatar/WDAvatarValue;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getUnavailableReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerKt {
+	public static final fun WDAssigneePicker (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerUnassigned;Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerSize;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun WDAssigneePicker (Ljava/util/Set;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerSize;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerSize : java/lang/Enum {
+	public static final field Compact Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerSize;
+	public static final field Standard Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerSize;
+	public static fun values ()[Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerSize;
+}
+
+public final class io/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerUnassigned {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerUnassigned;
+	public static synthetic fun copy$default (Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerUnassigned;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/wlunc/wisdom/components/composites/WDAssigneePicker/WDAssigneePickerUnassigned;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessibilityLabel ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/wlunc/wisdom/components/composites/WDDatePicker/WDDatePickerKt {
 	public static final fun WDDatePicker (Ljava/lang/Long;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lio/github/wlunc/wisdom/components/composites/WDDatePicker/WDDatePickerMode;Ljava/lang/String;Lkotlin/ranges/ClosedRange;Ljava/util/List;Lkotlin/ranges/ClosedRange;ZLjava/lang/String;Landroidx/compose/runtime/Composer;III)V
 }

@@ -56,7 +56,7 @@ mavenPublishing {
     coordinates(
         groupId = "io.github.wlunc.wisdom",
         artifactId = "wisdom-ui",
-        version = "1.0.0-SNAPSHOT",
+        version = (findProperty("wisdom.version") as? String) ?: System.getenv("WISDOM_VERSION") ?: libs.versions.wisdom.get(),
     )
 
     pom {
