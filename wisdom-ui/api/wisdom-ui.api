@@ -228,6 +228,37 @@ public final class io/github/wlunc/wisdom/components/composites/WDSegmentedContr
 	public static fun values ()[Lio/github/wlunc/wisdom/components/composites/WDSegmentedControl/WDSegmentedControlStyle;
 }
 
+public final class io/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusOption {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/wlunc/wisdom/foundation/generated/WDIconName;Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
+	public final fun component4 ()Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/wlunc/wisdom/foundation/generated/WDIconName;Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;)Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusOption;
+	public static synthetic fun copy$default (Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusOption;Ljava/lang/String;Ljava/lang/String;Lio/github/wlunc/wisdom/foundation/generated/WDIconName;Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;ILjava/lang/Object;)Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusOption;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIcon ()Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getTone ()Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusSelectorKt {
+	public static final fun WDStatusSelector (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone : java/lang/Enum {
+	public static final field Danger Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;
+	public static final field Success Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;
+	public static final field Warning Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;
+	public static fun values ()[Lio/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusTone;
+}
+
 public final class io/github/wlunc/wisdom/components/composites/WDTabBar/WDTabBarItem {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Lio/github/wlunc/wisdom/foundation/generated/WDIconName;Ljava/lang/String;Lio/github/wlunc/wisdom/components/primitives/WDBadge/WDBadgeValue;)V
@@ -770,6 +801,10 @@ public final class io/github/wlunc/wisdom/components/primitives/WDListRow/WDList
 	public final fun save (Z)Ljava/lang/Object;
 }
 
+public final class io/github/wlunc/wisdom/components/primitives/WDListRow/WDListRowWithAccessoryKt {
+	public static final fun WDListRowWithAccessory (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function2;ZLjava/lang/String;Lio/github/wlunc/wisdom/foundation/layout/WDLayoutDensity;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/wlunc/wisdom/components/primitives/WDListSection/WDListSectionAction {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
@@ -1163,6 +1198,9 @@ public final class io/github/wlunc/wisdom/foundation/generated/WDIconName : java
 	public static final field Shopping Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
 	public static final field ShowPassword Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
 	public static final field Sort Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
+	public static final field StatusAvailable Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
+	public static final field StatusLimited Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
+	public static final field StatusUnavailable Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
 	public static final field Study Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
 	public static final field Synced Lio/github/wlunc/wisdom/foundation/generated/WDIconName;
 	public static final field Task Lio/github/wlunc/wisdom/foundation/generated/WDIconName;

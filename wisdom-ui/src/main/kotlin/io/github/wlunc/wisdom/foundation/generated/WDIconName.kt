@@ -1,10 +1,10 @@
 // 本文件由 wisdomdesign/tools/token-build/build.js 生成，请勿手改。
 // 修改请编辑 wisdomdesign/contracts/icons.json 后重新生成。
-// contracts v1.0.0 · sha256:a4fcbf7d1113
+// contracts v1.1.0 · sha256:d403a955bd37
 
 package io.github.wlunc.wisdom.foundation.generated
 
-/** 图标语义名（44 条；契约真源 = contracts/icons.json）。 */
+/** 图标语义名（47 条；契约真源 = contracts/icons.json）。 */
 public enum class WDIconName(
     public val id: String,
     public val materialName: String,
@@ -53,5 +53,8 @@ public enum class WDIconName(
     Pet("pet", "pets", false),
     Plant("plant", "eco", false),
     Bill("bill", "credit_card", false),
-    Photo("photo", "photo", false);
+    Photo("photo", "photo", false),
+    StatusAvailable("statusAvailable", "check_circle", false),
+    StatusLimited("statusLimited", "error", false),
+    StatusUnavailable("statusUnavailable", "block", false);
 }

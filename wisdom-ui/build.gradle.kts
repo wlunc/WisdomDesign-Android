@@ -20,6 +20,13 @@ android {
         compose = true
     }
 
+    testOptions {
+        // Robolectric：JVM 单测需要合并后的 AndroidManifest（含 ui-test-manifest 的 ComponentActivity）。
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -46,6 +53,11 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling.preview)
 
     testImplementation(libs.junit)
+    // t2（android-test）：Compose 语义/点击测试在 JVM（Robolectric）跑，不引仪器测试。
+    testImplementation(composeBom)
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    debugImplementation(libs.compose.ui.test.manifest)
 }
 
 mavenPublishing {
