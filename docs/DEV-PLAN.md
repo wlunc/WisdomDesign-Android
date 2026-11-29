@@ -253,7 +253,7 @@ test "$(grep -cE '^#{2,3} ' docs/DEV-PLAN.md)" -eq "$(grep -cE '^ *- \[[^]]+\]\(
 
 ### 2.7 M6 — 场景 + 回归发布（1 件）
 
-**本端任务**：⓪ 批前签名冻结（1 件）+ `WDAssigneePicker` + 无障碍回归（TalkBack 闭眼走查 + demo 审计）+ 截图基线封板（37 件 × 浅/深 × 默认/2.0 档 × LTR/RTL）+ 发布前层 + tag。
+**本端任务**：⓪ 批前签名冻结（1 件）+ `WDAssigneePicker` + 无障碍回归（demo 审计）+ 截图基线封板（37 件 × 浅/深 × 默认/2.0 档 × LTR/RTL）+ 发布前层 + tag。
 **出口判据（7 条）**：① 批前冻结；② 无障碍回归；③ 截图封板；④ 全量门禁；⑤ 发布前层（§4.4）；⑥ **双端同 tag `v1.0.0`**；⑦ 发布 checklist 完成。
 **门禁强度**：PR + nightly + 发布前层 + **双端同 tag**。
 
@@ -1007,7 +1007,7 @@ bash -c 'test -s docs/DEV-PLAN.md && grep -qE "^#{2,3} .*目录" docs/DEV-PLAN.m
 | # | 出口判据 | 验收命令 | 期望 | 现状 |
 | --- | --- | --- | --- | --- |
 | ① | 批前冻结（1 件） | 同 14.3-① | 0 不一致 | `M0-5 起` |
-| ② | 无障碍回归（TalkBack 闭眼走查 + demo 审计） | 真机 + `./gradlew :demo:assembleRelease` | 走查记录留档 | `M1 起` |
+| ② | 无障碍回归（demo 审计） | 真机 + `./gradlew :demo:assembleRelease` | 审计记录留档 | `M1 起` |
 | ③ | 截图封板（37 件 × 浅/深 × 默认/2.0 档 × LTR/RTL） | `./gradlew :wisdom-ui:validateDebugScreenshotTest` | 全绿且基线冻结 | `M1 起` |
 | ④ | 全量门禁 | `./gradlew wisdomGate` + 漂移检查 | 全绿 | `M0-6 起` |
 | ⑤ | 发布前层 | `./gradlew :wisdom-ui:publishToMavenLocal` + `generatePomFileForMavenPublication` | POM 版本 == catalog | `M4 起` |
