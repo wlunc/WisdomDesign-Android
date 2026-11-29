@@ -40,15 +40,30 @@ const sourceCommit=m0Baseline.repositories.android.commit;
 // (provider.json is not self-hashed). Without this, any re-baseline edit to tools/ would falsely mark A dirty.
 const statusPath=line=>{const p=line.replace(/^[ MADRCU?!]{1,2}\s+/,'').trim();const arrow=p.indexOf(' -> ');return arrow>=0?p.slice(arrow+4):p;};
 const status=execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:android,encoding:'utf8'}).trim().split(String.fromCharCode(10)).filter(Boolean).filter(l=>!statusPath(l).startsWith('ai/skill-provider/')).join(String.fromCharCode(10));
-const tracked=execFileSync('git',['ls-files','-z'],{cwd:android,encoding:'binary'}).toString('binary').split(String.fromCharCode(0)).filter(Boolean).filter(f=>!f.startsWith('ai/skill-provider/'));
-const digest=crypto.createHash('sha256');
-for(const file of tracked){digest.update(Buffer.from(file+String.fromCharCode(0)));digest.update(sha256(read(path.join(android,file))));}
-const contentHash=digest.digest('hex');
+// contentHash scope (option B, 2026-11-29): the provider payload itself — every file under
+// ai/skill-provider/ (tracked or not: this is what the packager ships) except the metadata that
+// declares provenance:
+//   ai/skill-provider/provider.json      (declares source.commit and this very hash → self-reference)
+//   ai/skill-provider/verification.json  (rewritten by every capture)
+// Recipe is identical to the iOS provider and to wisdomdesign/tools/ai-skill/lib/manifest.js
+// #REPOSITORIES.android.exclude: sha256 over sorted "<repo-relative path>\0<file sha256>" lines.
+// The previous scope (whole platform source tree minus ai/skill-provider/) described the Kotlin
+// library, not the provider payload, and moved whenever unrelated platform sources changed.
+const CONTENT_HASH_EXCLUDE=['ai/skill-provider/provider.json','ai/skill-provider/verification.json'];
+// Entries are newline-joined "<path>\0<sha256>" lines, byte-identical to wisdomdesign's
+// manifest.js#listingHash/subtreeHash; concatenating without the separator would silently produce a
+// different value for the same files. Files are listed from disk (same walk and skip list as the
+// packager) so the hash covers exactly what the package ships, untracked files included.
+// Called only after every payload artifact has been regenerated (see the computeContentHash() call
+// before provider.json is written); hashing earlier would describe the pre-run payload.
+const HASH_SKIP_DIRS=new Set(['.git','.build','node_modules','__pycache__','.swiftpm','.github']);
+const HASH_SKIP_FILES=new Set(['.DS_Store']);
+function computeContentHash(){const providerFiles=[];(function walk(dir,prefix){for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const relative=prefix?prefix+'/'+entry.name:entry.name;const full=path.join(dir,entry.name);if(entry.isDirectory()){if(!HASH_SKIP_DIRS.has(entry.name))walk(full,relative);}else if(!HASH_SKIP_FILES.has(entry.name))providerFiles.push('ai/skill-provider/'+relative);}})(path.join(outDir),'');return crypto.createHash('sha256').update(providerFiles.filter(file=>!CONTENT_HASH_EXCLUDE.includes(file)).sort().map(file=>file+String.fromCharCode(0)+sha256(read(path.join(android,file)))).join(String.fromCharCode(10))).digest('hex');}
 check(commit===sourceCommit||(existingProvider&&existingProvider.source&&existingProvider.source.commit===sourceCommit),'Android HEAD has moved without a provider source commit pinned to M0 baseline');
 check(status===''||allowDirty,'Android worktree must be clean before provider capture (or pass --allow-dirty for a labelled workspace snapshot): '+status);
 check(status===''||allowDirty,'Android tracked source baseline is not the clean M0 commit');
 console.log('PASS source baseline commit and '+(status===''?'clean tracked source worktree (provider workspace excluded)':'dirty workspace snapshot (--allow-dirty)'));
-console.log('PASS baseline Android '+commit+' clean hash '+contentHash.slice(0,12));
+
 const buildText=read(build),versionsText=read(versions),abiText=read(abi);
 check(/compileSdk\s*=\s*36/.test(buildText),'compileSdk 36 not found');
 check(/minSdk\s*=\s*24/.test(buildText),'minSdk 24 not found');
@@ -88,6 +103,12 @@ function computeStatus(){const ranks={'contract-only':0,discovered:1,'example-co
 const computedStatus=computeStatus();
 const preservedStatusRefs=((existingProvider.status&&existingProvider.status.evidenceRefs)||[]).filter(r=>!computedStatus.evidenceRefs.includes(r));
 computedStatus.evidenceRefs=computedStatus.evidenceRefs.concat(preservedStatusRefs).slice(0,20);
+fs.mkdirSync(path.join(outDir,'tokens'),{recursive:true});
+fs.writeFileSync(path.join(outDir,'tokens/README.md'),'# Android token adapter'+String.fromCharCode(10)+String.fromCharCode(10)+'Tokens are consumed from `io.github.wlunc.wisdom.foundation.generated` and `WDTheme`. This provider does not copy token values or modify generated sources.'+String.fromCharCode(10));
+fs.mkdirSync(path.join(outDir,'templates'),{recursive:true});
+fs.writeFileSync(path.join(outDir,'templates/README.md'),'# Android templates'+String.fromCharCode(10)+String.fromCharCode(10)+'Compose golden-page template: `templates/task-list/TaskListScreen.kt` (templateId `ai-skill-android-task-list-v1`, target package `io.github.wlunc.wisdom.ai.skill.generated`). Static checks: `node ai/skill-provider/tools/check-template.js`. Native compile is blocked in this workspace (no `:demo` consumer module; `:wisdom-ui` has no `activity-compose` dependency) and no UI/screenshot/device evidence is claimed.'+String.fromCharCode(10));
+const contentHash=computeContentHash();
+console.log('PASS provider payload hash '+contentHash.slice(0,12)+' (scope ai/skill-provider/ minus metadata; baseline commit '+sourceCommit.slice(0,12)+')');
 const provider={schemaVersion:'1.0',id:'android',displayName:'WisdomDesign Android (Jetpack Compose)',library:'WisdomUI',libraryVersion:'1.0.0-SNAPSHOT',source:{repository:'https://github.com/wlunc/WisdomDesign-Android',commit:sourceCommit,dirty:status!=='',contentHash:contentHash},adapters:{api:'api/cards/index.json',tokens:'tokens/README.md',templates:'templates/',verify:'verification.json'},capabilities:'capabilities.json',apiCards:'api/cards/index.json',status:computedStatus,unsupportedBehavior:{onMissingComponent:'spec-only',onMissingApiCard:'spec-only',onMissingTemplate:'fail-with-guidance',onIncompatibleVersion:'fail-build',forbidden:['fabricate-api','fake-verified','bypass-test','cross-repo-write']},writeBoundary:{defaultReadOnlyPlatformRepos:true,allowedGeneratedPaths:['android/ai/skill-provider/'],requiresOwnerApprovalForPlatformWrites:true}};
 validate(provider,readJson(path.join(designSkill,'provider/provider.schema.json')),'provider');
 fs.writeFileSync(providerPath,JSON.stringify(provider,null,2)+String.fromCharCode(10));
@@ -116,11 +137,7 @@ const preservedNotExecuted=(existingVerification.notExecuted||[]).filter(e=>!gen
 const generatedUnverified=['native compile of golden template','unit test result','ABI drift command result','screenshot/UI matrix','fontScale 1.3 runtime','TalkBack focus order/labels','IME overlay','system back','predictive back','Android 12+ glass capability/downgrade','design review'];
 const keptExistingUnverified=(existingVerification.unverified||[]).filter(u=>!generatedUnverified.some(g=>g===u||g.includes(u)));
 const unverified=[...new Set(generatedUnverified.concat(keptExistingUnverified))];
-const verification=Object.assign({},existingVerification,{schemaVersion:'1.0',platform:'android',capturedAt:capturedAt,source:{commit:sourceCommit,dirty:status!=='',contentHash:contentHash},coverage:{apiCards:componentNames.length,componentCards:componentCardCount,foundationEntryCards:foundationCardCount,specOnlyComponents:caps.componentCoverage.specOnly.length,unsupportedComponents:caps.componentCoverage.unsupported.length},executed:generatedExecuted.concat(preservedExecuted),notExecuted:generatedNotExecuted.concat(preservedNotExecuted),runtimeMatrix:Object.assign({},tpl.runtimeMatrix,existingVerification.runtimeMatrix||{}),provenance:{trackedDirty:false,providerTracked:providerTracked,providerPath:'android/ai/skill-provider/',contentHashScope:'tracked files excluding ai/skill-provider/'},unverified:unverified});
+const verification=Object.assign({},existingVerification,{schemaVersion:'1.0',platform:'android',capturedAt:capturedAt,source:{commit:sourceCommit,dirty:status!=='',contentHash:contentHash},coverage:{apiCards:componentNames.length,componentCards:componentCardCount,foundationEntryCards:foundationCardCount,specOnlyComponents:caps.componentCoverage.specOnly.length,unsupportedComponents:caps.componentCoverage.unsupported.length},executed:generatedExecuted.concat(preservedExecuted),notExecuted:generatedNotExecuted.concat(preservedNotExecuted),runtimeMatrix:Object.assign({},tpl.runtimeMatrix,existingVerification.runtimeMatrix||{}),provenance:{trackedDirty:false,providerTracked:providerTracked,providerPath:'android/ai/skill-provider/',contentHashScope:'ai/skill-provider/ files excluding provider.json and verification.json (provider payload as shipped; provenance metadata is not hashed)'},unverified:unverified});
 fs.writeFileSync(verificationPath,JSON.stringify(verification,null,2)+String.fromCharCode(10));
-fs.mkdirSync(path.join(outDir,'tokens'),{recursive:true});
-fs.writeFileSync(path.join(outDir,'tokens/README.md'),'# Android token adapter'+String.fromCharCode(10)+String.fromCharCode(10)+'Tokens are consumed from `io.github.wlunc.wisdom.foundation.generated` and `WDTheme`. This provider does not copy token values or modify generated sources.'+String.fromCharCode(10));
-fs.mkdirSync(path.join(outDir,'templates'),{recursive:true});
-fs.writeFileSync(path.join(outDir,'templates/README.md'),'# Android templates'+String.fromCharCode(10)+String.fromCharCode(10)+'Compose golden-page template: `templates/task-list/TaskListScreen.kt` (templateId `ai-skill-android-task-list-v1`, target package `io.github.wlunc.wisdom.ai.skill.generated`). Static checks: `node ai/skill-provider/tools/check-template.js`. Native compile is blocked in this workspace (no `:demo` consumer module; `:wisdom-ui` has no `activity-compose` dependency) and no UI/screenshot/device evidence is claimed.'+String.fromCharCode(10));
 console.log('WROTE',componentNames.length,'api cards at',rel(cardsDir));
 if(!tpl.passed){console.error('TEMPLATE STATIC CHECK FAILED: see verification.json');process.exitCode=1;}

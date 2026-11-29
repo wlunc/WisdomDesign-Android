@@ -8,7 +8,7 @@
     "repository": "https://github.com/wlunc/WisdomDesign-Android",
     "commit": "3ec95c498e8c46057795bb3f686aa1e4c74405ba",
     "dirty": false,
-    "contentHash": "7ea59e96fd54b293a1026e554453bf64b444dc0886ffa5a1c85345552ae4cbe7"
+    "contentHash": "4a1ce2e3ea32e5f52b75894a1a422cdee1ba9906fb5f21ae3b902e440dbf8f1c"
   },
   "adapters": {
     "api": "api/cards/index.json",
