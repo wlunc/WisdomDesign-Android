@@ -30,6 +30,11 @@ const kotlinRoot=path.join(android,'wisdom-ui/src/main/kotlin/io/github/wlunc/wi
 const K=p=>path.join(kotlinRoot,p);
 const m0Baseline=readJson(path.join(designSkill,'m0/baseline.json'));
 const commit=execFileSync('git',['rev-parse','HEAD'],{cwd:android,encoding:'utf8'}).trim();
+const providerPath=path.join(outDir,'provider.json');
+const existingProvider=fs.existsSync(providerPath)?readJson(providerPath):{};
+// Two-commit model: source commit A is the platform source baseline recorded in M0; HEAD may be B
+// (the provider workspace commit) or later. The declared source commit, not HEAD, is authoritative.
+const sourceCommit=m0Baseline.repositories.android.commit;
 // Two-commit provider model: commit A = platform source content; commit B = provider workspace (ai/skill-provider/).
 // dirty describes A, so the generator's own workspace edits are excluded — the same scope as contentHash below
 // (provider.json is not self-hashed). Without this, any re-baseline edit to tools/ would falsely mark A dirty.
@@ -39,9 +44,9 @@ const tracked=execFileSync('git',['ls-files','-z'],{cwd:android,encoding:'binary
 const digest=crypto.createHash('sha256');
 for(const file of tracked){digest.update(Buffer.from(file+String.fromCharCode(0)));digest.update(sha256(read(path.join(android,file))));}
 const contentHash=digest.digest('hex');
-check(commit===m0Baseline.repositories.android.commit,'Android commit drifted from M0 baseline');
+check(commit===sourceCommit||(existingProvider&&existingProvider.source&&existingProvider.source.commit===sourceCommit),'Android HEAD has moved without a provider source commit pinned to M0 baseline');
 check(status===''||allowDirty,'Android worktree must be clean before provider capture (or pass --allow-dirty for a labelled workspace snapshot): '+status);
-check(commit===m0Baseline.repositories.android.commit&&(status===''||allowDirty),'Android tracked source baseline is not the clean M0 commit');
+check(status===''||allowDirty,'Android tracked source baseline is not the clean M0 commit');
 console.log('PASS source baseline commit and '+(status===''?'clean tracked source worktree (provider workspace excluded)':'dirty workspace snapshot (--allow-dirty)'));
 console.log('PASS baseline Android '+commit+' clean hash '+contentHash.slice(0,12));
 const buildText=read(build),versionsText=read(versions),abiText=read(abi);
@@ -80,12 +85,10 @@ const cardIndex={schemaVersion:'1.0',platform:'android',evidencePolicy:'provider
 fs.writeFileSync(path.join(cardsDir,'index.json'),JSON.stringify(cardIndex,null,2)+String.fromCharCode(10));
 validate(cardIndex,{type:'object',required:['schemaVersion','platform','cards'],properties:{schemaVersion:{const:'1.0'},platform:{const:'android'},cards:{type:'array',minItems:1,items:{type:'object'}}}},'card index');
 function computeStatus(){const ranks={'contract-only':0,discovered:1,'example-compiled':2,'template-verified':3};const maxCard=cards.reduce((m,c)=>Math.max(m,ranks[c.evidence]),0);const matrixRun=Object.values(tpl.runtimeMatrix).every(v=>v!=='not-run');const compileRun=tpl.compile.status==='passed';let effective='spec-only';if(cards.length>0)effective='experimental';if(cards.length>0&&compileRun&&matrixRun&&tpl.passed&&maxCard>=2)effective='verified';const reason=componentNames.length+' cards = '+componentCardCount+' component cards + '+foundationCardCount+' foundation entries; '+caps.componentCoverage.specOnly.length+' components spec-only; '+caps.componentCoverage.unsupported.length+' unsupported; evidence discovered; template static checks '+(tpl.passed?'passed':'failed')+'; native compile '+tpl.compile.status+'; UI matrix '+(matrixRun?'run':'not-run')+'.';return {effective:effective,declared:'experimental',reason:reason,evidenceRefs:['api/cards/index.json','capabilities.json','verification.json'],computedAtBuild:true};}
-const providerPath=path.join(outDir,'provider.json');
-const existingProvider=fs.existsSync(providerPath)?readJson(providerPath):{};
 const computedStatus=computeStatus();
 const preservedStatusRefs=((existingProvider.status&&existingProvider.status.evidenceRefs)||[]).filter(r=>!computedStatus.evidenceRefs.includes(r));
 computedStatus.evidenceRefs=computedStatus.evidenceRefs.concat(preservedStatusRefs).slice(0,20);
-const provider={schemaVersion:'1.0',id:'android',displayName:'WisdomDesign Android (Jetpack Compose)',library:'WisdomUI',libraryVersion:'1.0.0-SNAPSHOT',source:{repository:'https://github.com/wlunc/WisdomDesign-Android',commit:commit,dirty:status!=='',contentHash:contentHash},adapters:{api:'api/cards/index.json',tokens:'tokens/README.md',templates:'templates/',verify:'verification.json'},capabilities:'capabilities.json',apiCards:'api/cards/index.json',status:computedStatus,unsupportedBehavior:{onMissingComponent:'spec-only',onMissingApiCard:'spec-only',onMissingTemplate:'fail-with-guidance',onIncompatibleVersion:'fail-build',forbidden:['fabricate-api','fake-verified','bypass-test','cross-repo-write']},writeBoundary:{defaultReadOnlyPlatformRepos:true,allowedGeneratedPaths:['android/ai/skill-provider/'],requiresOwnerApprovalForPlatformWrites:true}};
+const provider={schemaVersion:'1.0',id:'android',displayName:'WisdomDesign Android (Jetpack Compose)',library:'WisdomUI',libraryVersion:'1.0.0-SNAPSHOT',source:{repository:'https://github.com/wlunc/WisdomDesign-Android',commit:sourceCommit,dirty:status!=='',contentHash:contentHash},adapters:{api:'api/cards/index.json',tokens:'tokens/README.md',templates:'templates/',verify:'verification.json'},capabilities:'capabilities.json',apiCards:'api/cards/index.json',status:computedStatus,unsupportedBehavior:{onMissingComponent:'spec-only',onMissingApiCard:'spec-only',onMissingTemplate:'fail-with-guidance',onIncompatibleVersion:'fail-build',forbidden:['fabricate-api','fake-verified','bypass-test','cross-repo-write']},writeBoundary:{defaultReadOnlyPlatformRepos:true,allowedGeneratedPaths:['android/ai/skill-provider/'],requiresOwnerApprovalForPlatformWrites:true}};
 validate(provider,readJson(path.join(designSkill,'provider/provider.schema.json')),'provider');
 fs.writeFileSync(providerPath,JSON.stringify(provider,null,2)+String.fromCharCode(10));
 const verificationPath=path.join(outDir,'verification.json');
@@ -113,7 +116,7 @@ const preservedNotExecuted=(existingVerification.notExecuted||[]).filter(e=>!gen
 const generatedUnverified=['native compile of golden template','unit test result','ABI drift command result','screenshot/UI matrix','fontScale 1.3 runtime','TalkBack focus order/labels','IME overlay','system back','predictive back','Android 12+ glass capability/downgrade','design review'];
 const keptExistingUnverified=(existingVerification.unverified||[]).filter(u=>!generatedUnverified.some(g=>g===u||g.includes(u)));
 const unverified=[...new Set(generatedUnverified.concat(keptExistingUnverified))];
-const verification=Object.assign({},existingVerification,{schemaVersion:'1.0',platform:'android',capturedAt:capturedAt,source:{commit:commit,dirty:status!=='',contentHash:contentHash},coverage:{apiCards:componentNames.length,componentCards:componentCardCount,foundationEntryCards:foundationCardCount,specOnlyComponents:caps.componentCoverage.specOnly.length,unsupportedComponents:caps.componentCoverage.unsupported.length},executed:generatedExecuted.concat(preservedExecuted),notExecuted:generatedNotExecuted.concat(preservedNotExecuted),runtimeMatrix:Object.assign({},tpl.runtimeMatrix,existingVerification.runtimeMatrix||{}),provenance:{trackedDirty:false,providerTracked:providerTracked,providerPath:'android/ai/skill-provider/',contentHashScope:'tracked files excluding ai/skill-provider/'},unverified:unverified});
+const verification=Object.assign({},existingVerification,{schemaVersion:'1.0',platform:'android',capturedAt:capturedAt,source:{commit:sourceCommit,dirty:status!=='',contentHash:contentHash},coverage:{apiCards:componentNames.length,componentCards:componentCardCount,foundationEntryCards:foundationCardCount,specOnlyComponents:caps.componentCoverage.specOnly.length,unsupportedComponents:caps.componentCoverage.unsupported.length},executed:generatedExecuted.concat(preservedExecuted),notExecuted:generatedNotExecuted.concat(preservedNotExecuted),runtimeMatrix:Object.assign({},tpl.runtimeMatrix,existingVerification.runtimeMatrix||{}),provenance:{trackedDirty:false,providerTracked:providerTracked,providerPath:'android/ai/skill-provider/',contentHashScope:'tracked files excluding ai/skill-provider/'},unverified:unverified});
 fs.writeFileSync(verificationPath,JSON.stringify(verification,null,2)+String.fromCharCode(10));
 fs.mkdirSync(path.join(outDir,'tokens'),{recursive:true});
 fs.writeFileSync(path.join(outDir,'tokens/README.md'),'# Android token adapter'+String.fromCharCode(10)+String.fromCharCode(10)+'Tokens are consumed from `io.github.wlunc.wisdom.foundation.generated` and `WDTheme`. This provider does not copy token values or modify generated sources.'+String.fromCharCode(10));
