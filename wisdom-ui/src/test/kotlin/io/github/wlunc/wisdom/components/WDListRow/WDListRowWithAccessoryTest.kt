@@ -1,5 +1,7 @@
 package io.github.wlunc.wisdom.components.WDListRow
 
+import io.github.wlunc.wisdom.components.primitives.WDListRow.WDListRowWithAccessoryGeometry
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,6 +26,12 @@ class WDListRowWithAccessoryTest {
             "density: WDLayoutDensity? = null",
             "accessory: @Composable () -> Unit",
         ).forEach { assertTrue("missing $it", signature.contains(it)) }
+    }
+
+    @Test
+    fun stackedBreakpointStays360() {
+        // 实现断点 360dp (设计 18-A §6 无设计值): 令牌组合结果必须与改动前逐值相同.
+        assertEquals(360f, WDListRowWithAccessoryGeometry.stackedBreakpoint.value, 0.001f)
     }
 
     @Test

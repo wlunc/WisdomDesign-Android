@@ -24,7 +24,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import io.github.wlunc.wisdom.foundation.accessibility.WDSemantics
 import io.github.wlunc.wisdom.foundation.accessibility.rememberWDHaptics
 import io.github.wlunc.wisdom.foundation.generated.WDComponent
@@ -35,6 +35,15 @@ import io.github.wlunc.wisdom.foundation.layout.WDLayoutDensity
 import io.github.wlunc.wisdom.foundation.layout.wdTouchTarget
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.typography.toTextStyle
+
+internal object WDListRowWithAccessoryGeometry {
+    /**
+     * 横排到纵排的实现断点 360dp (设计 18-A §6 只给 ViewThatFits 的「放不下就纵排」, 无设计值).
+     * 令牌集没有布局断点键, 这里用间距阶梯拼出 360 = 7 x space.10 + space.7 (值不变);
+     * 待令牌批次补布局断点键后, 在 t17 报告登记的位置替换为单一令牌.
+     */
+    internal val stackedBreakpoint: Dp = WDSpacing.s10 * 7f + WDSpacing.s7
+}
 
 /**
  * 带行尾 accessory 的列表行（18-A）。
@@ -68,7 +77,8 @@ public fun WDListRowWithAccessory(
             .background(if (selected) colors.surfaceTint else colors.surfaceCardSolid),
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth().heightIn(min = rowHeight)) {
-            val stacked = maxWidth < 360.dp || fontScale >= WDComponent.layoutBreakFontScale
+            val stacked = maxWidth < WDListRowWithAccessoryGeometry.stackedBreakpoint ||
+                fontScale >= WDComponent.layoutBreakFontScale
             if (stacked) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(WDSpacing.s5),

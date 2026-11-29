@@ -10,11 +10,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.unit.dp
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusOption
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusSelector
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusTone
 import io.github.wlunc.wisdom.foundation.generated.WDIconName
+import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -81,7 +81,7 @@ class WDStatusSelectorComposeTest {
             }
         }
         rule.onNodeWithContentDescription("库存状态").assertExists()
-        rule.onNodeWithContentDescription("库存状态").assertHeightIsAtLeast(48.dp)
+        rule.onNodeWithContentDescription("库存状态").assertHeightIsAtLeast(WDSize.touchTargetMin)
         rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup)).assertExists()
     }
 

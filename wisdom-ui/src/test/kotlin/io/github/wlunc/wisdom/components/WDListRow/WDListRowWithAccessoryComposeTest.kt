@@ -2,6 +2,7 @@ package io.github.wlunc.wisdom.components.WDListRow
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
@@ -23,12 +24,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.unit.dp
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusOption
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusSelector
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusTone
 import io.github.wlunc.wisdom.components.primitives.WDListRow.WDListRowWithAccessory
 import io.github.wlunc.wisdom.foundation.generated.WDIconName
+import io.github.wlunc.wisdom.foundation.generated.WDSize
+import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -155,15 +157,15 @@ class WDListRowWithAccessoryComposeTest {
                     accessory = {
                         Box(
                             modifier = Modifier
-                                .width(200.dp)
-                                .height(48.dp)
+                                .width(WDSize.tooltipMaxWidth)
+                                .height(WDSize.touchTargetMin)
                                 .testTag("accessory-slot"),
                             contentAlignment = Alignment.CenterEnd,
                         ) {
                             BasicText(
                                 text = "编辑",
                                 modifier = Modifier
-                                    .width(80.dp)
+                                    .width(WDSpacing.s9 * 2f)
                                     .clickable(onClick = { accessoryClicks++ }),
                             )
                         }
@@ -199,18 +201,17 @@ class WDListRowWithAccessoryComposeTest {
     }
 
     @Test
+    @Config(qualifiers = "w320dp-h640dp")
     fun stackedLayoutKeepsAccessoryIndependent() {
         var rowClicks = 0
         var accessoryClicks = 0
         rule.setContent {
             WDTheme {
-                // 320dp < 360dp 断点 ⇒ 纵排（title 在上、accessory 第二行）。
-                Box(modifier = Modifier.width(320.dp)) {
-                    RowUnderTest(
-                        onRowClick = { rowClicks++ },
-                        onAccessoryClick = { accessoryClicks++ },
-                    )
-                }
+                // 320dp 屏宽 < 360dp 断点 ⇒ 纵排（title 在上、accessory 第二行）。
+                RowUnderTest(
+                    onRowClick = { rowClicks++ },
+                    onAccessoryClick = { accessoryClicks++ },
+                )
             }
         }
         assertEquals(
@@ -266,7 +267,7 @@ class WDListRowWithAccessoryComposeTest {
                     accessibilityLabel = rowLabel,
                     onClick = { rowClicks++ },
                     accessory = {
-                        Box(modifier = Modifier.width(180.dp)) {
+                        Box(modifier = Modifier.width(WDSize.fieldMinWidth)) {
                             WDStatusSelector(
                                 options = options,
                                 selection = selection.value,

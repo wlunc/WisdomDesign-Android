@@ -1,6 +1,7 @@
 package io.github.wlunc.wisdom.components.WDStatusSelector
 
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusOption
+import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusSelectorGeometry
 import io.github.wlunc.wisdom.components.composites.WDStatusSelector.WDStatusTone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -33,6 +34,16 @@ class WDStatusSelectorTest {
         assertEquals("充足", option.label)
         assertEquals(WDStatusTone.Success, option.tone)
         assertEquals(3, WDStatusTone.entries.size)
+    }
+
+    @Test
+    fun designGeometryValuesUnchanged() {
+        // 设计 38 §3: 容器 32 / 内边距 3 / 选中段 26 / 单段最小 56.
+        // G2 禁止裸 dp, 几何值用既有令牌组合表达; 这里锁定组合结果与设计值逐一相等.
+        assertEquals(32f, WDStatusSelectorGeometry.containerHeight.value, 0.001f)
+        assertEquals(3f, WDStatusSelectorGeometry.containerInset.value, 0.001f)
+        assertEquals(26f, WDStatusSelectorGeometry.pillHeight.value, 0.001f)
+        assertEquals(56f, WDStatusSelectorGeometry.minSegmentWidth.value, 0.001f)
     }
 
     @Test
