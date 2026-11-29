@@ -6,9 +6,9 @@
   "libraryVersion": "1.0.0-SNAPSHOT",
   "source": {
     "repository": "https://github.com/wlunc/WisdomDesign-Android",
-    "commit": "3656d6ff8ae83cfd07166dd7fe85db489ef61110",
-    "dirty": true,
-    "contentHash": "d29aa4e82be8ecce20a3d85f49d9aaa3fcf1246995fa8dc9a1aad1c31270bb7b"
+    "commit": "3ec95c498e8c46057795bb3f686aa1e4c74405ba",
+    "dirty": false,
+    "contentHash": "7ea59e96fd54b293a1026e554453bf64b444dc0886ffa5a1c85345552ae4cbe7"
   },
   "adapters": {
     "api": "api/cards/index.json",
@@ -21,7 +21,7 @@
   "status": {
     "effective": "experimental",
     "declared": "experimental",
-    "reason": "17 cards = 11 primitives + 6 foundation entries; 26 components spec-only; 0 unsupported; evidence discovered; template static checks passed; native compile not-run; UI matrix not-run.",
+    "reason": "18 cards = 12 component cards + 6 foundation entries; 26 components spec-only; 0 unsupported; evidence discovered; template static checks passed; native compile not-run; UI matrix not-run.",
     "evidenceRefs": [
       "api/cards/index.json",
       "capabilities.json",

@@ -9,7 +9,7 @@
         "android/wisdom-ui/build.gradle.kts#L12 · build config",
         "android/wisdom-ui/build.gradle.kts#L15 · build config",
         "android/gradle/libs.versions.toml#L6 · version catalog",
-        "android/wisdom-ui/api/wisdom-ui.api#L194 · ABI baseline"
+        "android/wisdom-ui/api/wisdom-ui.api#L1553 · ABI baseline"
       ],
       "values": {
         "compileSdk": 36,
@@ -44,7 +44,7 @@
       "status": "partial",
       "evidence": "discovered",
       "sourceRefs": [
-        "android/wisdom-ui/build.gradle.kts#L205 · WindowInsets whitelist task",
+        "android/wisdom-ui/build.gradle.kts#L217 · WindowInsets whitelist task",
         "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/layout/WDTouchTarget.kt#L20 · touch target implementation",
         "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/layout/WDLayout.kt#L19 · density value object"
       ],
@@ -65,7 +65,7 @@
       "sourceRefs": [
         "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/generated/WDTokens.kt#L393 · font-scale breakpoint",
         "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/typography/WDTextMetrics.kt#L10 · type-scale conversion",
-        "android/wisdom-ui/api/wisdom-ui.api#L180 · ABI type scale"
+        "android/wisdom-ui/api/wisdom-ui.api#L1385 · ABI type scale"
       ],
       "values": {
         "fontScaleBreakpoint": 1.3,
@@ -135,7 +135,7 @@
       "status": "not-verified",
       "evidence": "contract-only",
       "sourceRefs": [
-        "android/wisdom-ui/build.gradle.kts#L291 · available gate task",
+        "android/wisdom-ui/build.gradle.kts#L322 · available gate task",
         "wisdomdesign/ai/skill/evaluation/golden-matrix.json#L101 · frozen verification commands"
       ],
       "values": {
@@ -196,6 +196,7 @@
       "WDCard",
       "WDListRow",
       "WDIcon",
+      "WDStatusSelector",
       "WDTheme",
       "WDSemantics",
       "WDHaptics",

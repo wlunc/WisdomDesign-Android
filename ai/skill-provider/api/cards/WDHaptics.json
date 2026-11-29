@@ -11,6 +11,6 @@
   ],
   "limitations": [
     "Source-level declaration; no example-compiled or template-verified evidence in this task.",
-    "Symbol is absent from the ABI baseline (last commit 97c9425 (2026-10-07)); source declaration only."
+    "Symbol is absent from the ABI baseline (last commit 3ec95c4 (2026-11-29)); source declaration only."
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "android",
+  "component": "WDStatusSelector",
+  "canonicalParam": "selection",
+  "symbol": "io.github.wlunc.wisdom.components.composites.WDStatusSelector",
+  "signature": "public fun WDStatusSelector( options: List<WDStatusOption>, selection: String, onSelectionChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, positionText: ((Int, Int) -> String)? = null, positionSeparator: String = \"\", ) {",
+  "callShape": "WDStatusSelector(options = options, selection = selection, onSelectionChange = { selection = it }, label = \"Status\")",
+  "evidence": "discovered",
+  "sourceRefs": [
+    "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/composites/WDStatusSelector/WDStatusSelector.kt#L43 · public Composable declaration",
+    "android/wisdom-ui/api/wisdom-ui.api#L1553 · ABI baseline captured; component symbols present"
+  ],
+  "limitations": [
+    "Component symbols are present in the ABI baseline (last commit 3ec95c4 (2026-11-29)); no native compile or UI matrix was executed by this provider task."
+  ]
+}

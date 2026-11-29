@@ -9,10 +9,10 @@
   "evidence": "discovered",
   "sourceRefs": [
     "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/components/primitives/WDCheckbox/WDCheckbox.kt#L78 · public Composable declaration",
-    "android/wisdom-ui/api/wisdom-ui.api#L194 · ABI baseline captured; component symbols not yet present"
+    "android/wisdom-ui/api/wisdom-ui.api#L1553 · ABI baseline captured; component symbols present"
   ],
   "limitations": [
-    "Component symbols are absent from the current ABI baseline (last commit 97c9425 (2026-10-07); M2 apiDump not run); source declaration only, compilation not executed in this task.",
+    "Component symbols are present in the ABI baseline (last commit 3ec95c4 (2026-11-29)); no native compile or UI matrix was executed by this provider task.",
     "Overloads/default arguments are Kotlin source facts; binary ABI cannot prove Composable source shape.",
     "Two additional public overloads: 7-param (checked,onCheckedChange,label,modifier,indeterminate,size,accessibilityLabel) and 9-param (+enabled,loading); the primary card records the frozen 4-parameter signature."
   ]
