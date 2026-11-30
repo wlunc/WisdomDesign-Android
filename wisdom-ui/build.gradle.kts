@@ -48,6 +48,9 @@ dependencies {
     implementation(libs.compose.material3)
     api(libs.compose.ui)
     api(libs.compose.ui.graphics)
+    // 横版 MVP（openspec add-landscape-layout-support / design D6+D10）：
+    // 只用于 WindowInfoTracker 订阅与 DisplayFeature 铰链；断点仍只由容器实测宽决定。
+    implementation(libs.androidx.window)
 
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.tooling.preview)
@@ -57,6 +60,8 @@ dependencies {
     testImplementation(composeBom)
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.robolectric)
+    // 仅测试：横版容器 3 档宽截图证据需要 createAndroidComposeRule<ComponentActivity>()。
+    testImplementation(libs.androidx.test.core)
     debugImplementation(libs.compose.ui.test.manifest)
 }
 

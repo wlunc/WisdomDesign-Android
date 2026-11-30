@@ -1500,12 +1500,87 @@ public final class io/github/wlunc/wisdom/foundation/layout/WDLayoutKt {
 	public static final fun getLocalWDLayout ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
+public final class io/github/wlunc/wisdom/foundation/layout/WDLayoutMetrics {
+	public static final field $stable I
+	public static final field Companion Lio/github/wlunc/wisdom/foundation/layout/WDLayoutMetrics$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlertMaxWidth-D9Ej5fM ()F
+	public final fun getContainerWidth-D9Ej5fM ()F
+	public final fun getContentMaxWidth-D9Ej5fM ()F
+	public final fun getNavTitleMode ()Lio/github/wlunc/wisdom/foundation/layout/WDNavigationTitleMode;
+	public final fun getOrientation ()Lio/github/wlunc/wisdom/foundation/layout/WDOrientation;
+	public final fun getPaneWidth-D9Ej5fM ()F
+	public final fun getSafeAreaBottom-D9Ej5fM ()F
+	public final fun getSafeAreaHorizontal-D9Ej5fM ()F
+	public final fun getSheetMaxWidth-D9Ej5fM ()F
+	public final fun getTabBarLayout ()Lio/github/wlunc/wisdom/foundation/layout/WDTabBarLayout;
+	public final fun getWidthClass ()Lio/github/wlunc/wisdom/foundation/layout/WDWidthClass;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDLayoutMetrics$Companion {
+	public final fun getDefault ()Lio/github/wlunc/wisdom/foundation/layout/WDLayoutMetrics;
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDLayoutMetricsKt {
+	public static final fun getLocalLayoutMetrics ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDLayoutMetricsProviderKt {
+	public static final fun WDProvideLayoutMetrics (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDListDetailContainerKt {
+	public static final fun WDListDetailContainer (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/wlunc/wisdom/foundation/layout/WDListDetailVariant;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDListDetailVariant : java/lang/Enum {
+	public static final field ListDetail Lio/github/wlunc/wisdom/foundation/layout/WDListDetailVariant;
+	public static final field Single Lio/github/wlunc/wisdom/foundation/layout/WDListDetailVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/wlunc/wisdom/foundation/layout/WDListDetailVariant;
+	public static fun values ()[Lio/github/wlunc/wisdom/foundation/layout/WDListDetailVariant;
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDNavigationTitleMode : java/lang/Enum {
+	public static final field CallerDefault Lio/github/wlunc/wisdom/foundation/layout/WDNavigationTitleMode;
+	public static final field Inline Lio/github/wlunc/wisdom/foundation/layout/WDNavigationTitleMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/wlunc/wisdom/foundation/layout/WDNavigationTitleMode;
+	public static fun values ()[Lio/github/wlunc/wisdom/foundation/layout/WDNavigationTitleMode;
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDOrientation : java/lang/Enum {
+	public static final field Landscape Lio/github/wlunc/wisdom/foundation/layout/WDOrientation;
+	public static final field Portrait Lio/github/wlunc/wisdom/foundation/layout/WDOrientation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/wlunc/wisdom/foundation/layout/WDOrientation;
+	public static fun values ()[Lio/github/wlunc/wisdom/foundation/layout/WDOrientation;
+}
+
 public final class io/github/wlunc/wisdom/foundation/layout/WDSystemGestureExclusionKt {
 	public static final fun wdSystemGestureExclusion (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
 }
 
+public final class io/github/wlunc/wisdom/foundation/layout/WDTabBarLayout : java/lang/Enum {
+	public static final field BottomEqualWidth Lio/github/wlunc/wisdom/foundation/layout/WDTabBarLayout;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/wlunc/wisdom/foundation/layout/WDTabBarLayout;
+	public static fun values ()[Lio/github/wlunc/wisdom/foundation/layout/WDTabBarLayout;
+}
+
 public final class io/github/wlunc/wisdom/foundation/layout/WDTouchTargetKt {
 	public static final fun wdTouchTarget (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/wlunc/wisdom/foundation/layout/WDWidthClass : java/lang/Enum {
+	public static final field Compact Lio/github/wlunc/wisdom/foundation/layout/WDWidthClass;
+	public static final field Expanded Lio/github/wlunc/wisdom/foundation/layout/WDWidthClass;
+	public static final field Regular Lio/github/wlunc/wisdom/foundation/layout/WDWidthClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/wlunc/wisdom/foundation/layout/WDWidthClass;
+	public static fun values ()[Lio/github/wlunc/wisdom/foundation/layout/WDWidthClass;
 }
 
 public final class io/github/wlunc/wisdom/foundation/theme/WDEffectsBudget {
