@@ -123,5 +123,82 @@
     "providerTracked": true,
     "providerPath": "android/ai/skill-provider/",
     "contentHashScope": "ai/skill-provider/ files excluding provider.json and verification.json (provider payload as shipped; provenance metadata is not hashed)"
+  },
+  "landscapeAcceptance": {
+    "registeredBy": "t7 / verifier-hy4b",
+    "registeredAt": "2026-12-01",
+    "openSpecTasks": [
+      "2.7",
+      "3.3",
+      "3.4",
+      "4.1",
+      "4.2",
+      "4.3"
+    ],
+    "detailDoc": "docs/LANDSCAPE-ACCEPTANCE.md",
+    "metricsContract": {
+      "truthSource": "container width only; WDLayoutMetrics/LocalLayoutMetrics/WDProvideLayoutMetrics via LocalConfiguration + BoxWithConstraints + WindowInfoTracker (androidx.window 1.5.0 subscribe/hinge only, NOT breakpoint)",
+      "breakpoints": "compact <428 / regular 428-743 / expanded >=744 (generated WDBreakpoint 427/428/744)",
+      "contentMaxWidth": "compact 640 / expanded 720 (generated WDContentMaxWidth)",
+      "paneListWidth": "min 320 / default 320 / max 360 (generated WDPaneListWidth)",
+      "unmeasuredDefault": "isMeasured=false -> 8 components keep legacy 1.1 layout/pixels",
+      "fKeysRegisteredOnly": [
+        "nav.bar.height.landscape",
+        "tabBar.height.landscape",
+        "sheet.maxWidth=480",
+        "alert.maxWidth=270",
+        "insets.strategy.*"
+      ]
+    },
+    "containerBoundary": {
+      "type": "WDListDetailContainer (independent type, outside 38 canonical enum)",
+      "rules": ">=840 two panes list 320-360 + detail >=480; controlled selection + callback; empty-detail slot; variant=single explicit degradation; no navigation / no state restoration",
+      "dependencyNote": "m3-adaptive NOT introduced (Compose Foundation primitives implement ListDetailPaneScaffold-equivalent semantics, design D6); androidx.window conflicts with AGENTS section10 #17 but design D10 authorizes subscribe/hinge only; safeArea* fixed 0 in P2; WDTabBar bottom = max(system insets, metrics.safeAreaBottom) applied once",
+      "symbolCheck": "api/wisdom-ui.api main..landscape 98 insertions / 0 deletions (3 generated objects only); 38 component signatures unchanged"
+    },
+    "goldenPageCrossCheck": {
+      "status": "passed",
+      "pages": [
+        "landscape-primary 844x390",
+        "split-selected 1024x768",
+        "split-empty 1024x768"
+      ],
+      "basis": "1x Robolectric GraphicsMode.NATIVE JVM screenshots vs iOS 2x baselines by logical dp; primary page uses Page Spec maxContentWidth=640 (component expanded=720 not effective there)",
+      "interaction": "WDGoldenPageTest performClick flow passed (empty-detail / select / back-clears-selection) under wisdomGate testDebugUnitTest"
+    },
+    "matrixSpotCheck": {
+      "passed": [
+        "landscape x compact x default",
+        "split x regular/expanded x default",
+        "landscape x split x AX3 (JVM snapshot layer)"
+      ],
+      "notVerified": [
+        "RTL",
+        "dark-mode landscape pages",
+        "real-device/simulator pixel walkthrough",
+        "fontScale 2.0 feel",
+        "multi-window / fold hinge"
+      ]
+    },
+    "fullGates": {
+      "tokenBuildCheck": "passed exit 0 (tokens v1.1.0 sha e13e40ce8d8d)",
+      "pwaBuildCheck": "passed exit 0",
+      "validateSpecMatrix": "passed 15/15 (10 valid + 5 invalid)",
+      "aiSkillCliTest": "passed exit 0 (34/34 + 15/15 + 3/3); t8 releaseKind known-red turned green after t10/t11",
+      "aiSkillCliCheck": "passed exit 0 (110 files)",
+      "wisdomGate": "passed exit 0 (G1-G13 + apiCheck + assembleRelease/Debug + testDebugUnitTest; 59 classes 322 tests / 0 failures)",
+      "apiDumpDiff": "passed zero diff (baseline committed in c987e86)",
+      "gradlewTestAllVariants": "failed: compileReleaseUnitTestKotlin cannot see debug-only golden page fixtures in src/debug/kotlin (src/test compiles for both debug and release unit tests); wisdomGate only runs testDebugUnitTest and is green - release unit test variant NOT verified",
+      "validateProvider": "passed exit 0 (schema/hash/18 cards); command rewrites api cards + provider metadata, reverted with git checkout -- ai/skill-provider/ after review"
+    },
+    "regression11": {
+      "templates": "1.1 templates byte-identical; validate-spec valid; 1.1 render-spec 390px portrait only",
+      "symbols": "apiDump diff +23 (t6) / +3 generated objects (t11), 0 deletions; main..landscape 98 insertions / 0 deletions"
+    },
+    "notVerified": [
+      "real-device/simulator pixel walkthrough, dark mode, full AX matrix, RTL, multi-window/fold hinge",
+      "gradlew test release-unit-test variant (debug variant and wisdomGate green)",
+      "safeAreaHorizontal/safeAreaBottom real-device values (P2 fixed 0); system insets runtime consumption"
+    ]
   }
 }
