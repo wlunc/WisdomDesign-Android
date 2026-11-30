@@ -1080,6 +1080,14 @@ public final class io/github/wlunc/wisdom/foundation/accessibility/WDSemantics {
 	public final fun positional (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 }
 
+public final class io/github/wlunc/wisdom/foundation/generated/WDBreakpoint {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/wlunc/wisdom/foundation/generated/WDBreakpoint;
+	public final fun getCompactMax-D9Ej5fM ()F
+	public final fun getExpandedMin-D9Ej5fM ()F
+	public final fun getRegularMin-D9Ej5fM ()F
+}
+
 public final class io/github/wlunc/wisdom/foundation/generated/WDColors {
 	public static final field $stable I
 	public final fun getBgCanvas-0d7_KjU ()J
@@ -1131,6 +1139,13 @@ public final class io/github/wlunc/wisdom/foundation/generated/WDComponent {
 	public final fun getSwitchKnobMillis ()I
 	public final fun getSwitchTrackMillis ()I
 	public final fun getToastInMillis ()I
+}
+
+public final class io/github/wlunc/wisdom/foundation/generated/WDContentMaxWidth {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/wlunc/wisdom/foundation/generated/WDContentMaxWidth;
+	public final fun getCompact-D9Ej5fM ()F
+	public final fun getExpanded-D9Ej5fM ()F
 }
 
 public final class io/github/wlunc/wisdom/foundation/generated/WDDerived {
@@ -1295,6 +1310,14 @@ public final class io/github/wlunc/wisdom/foundation/generated/WDPalette {
 	public final fun getNavy-0d7_KjU ()J
 	public final fun getNavyDeep-0d7_KjU ()J
 	public final fun getSlate-0d7_KjU ()J
+}
+
+public final class io/github/wlunc/wisdom/foundation/generated/WDPaneListWidth {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/wlunc/wisdom/foundation/generated/WDPaneListWidth;
+	public final fun getDefaultWidth-D9Ej5fM ()F
+	public final fun getMax-D9Ej5fM ()F
+	public final fun getMin-D9Ej5fM ()F
 }
 
 public final class io/github/wlunc/wisdom/foundation/generated/WDRadius {

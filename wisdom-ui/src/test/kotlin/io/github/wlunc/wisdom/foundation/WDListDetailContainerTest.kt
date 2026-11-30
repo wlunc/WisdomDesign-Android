@@ -16,6 +16,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.wlunc.wisdom.foundation.generated.WDContentMaxWidth
+import io.github.wlunc.wisdom.foundation.generated.WDPaneListWidth
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
 import io.github.wlunc.wisdom.foundation.layout.WDListDetailContainer
@@ -112,7 +114,7 @@ class WDListDetailContainerTest {
         rule.waitForIdle()
         rule.onNodeWithTag("list").assertExists()
         rule.onNodeWithTag("empty").assertExists()
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT, paneWidthDp().value, 1f)
+        assertEquals(WDPaneListWidth.defaultWidth.value, paneWidthDp().value, 1f)
         assertTrue(
             "detail pane 应 ≥ ${WDLandscapeTokens.DETAIL_PANE_MIN_WIDTH}dp，实际 ${nodeWidthDp("empty").value}",
             nodeWidthDp("empty").value >= WDLandscapeTokens.DETAIL_PANE_MIN_WIDTH,
@@ -124,7 +126,7 @@ class WDListDetailContainerTest {
         rule.setContent { Harness(WDLandscapeTokens.LIST_DETAIL_MIN_TOTAL_WIDTH.dp, null, {}) }
         rule.waitForIdle()
         rule.onNodeWithTag("empty").assertExists()
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT, paneWidthDp().value, 1f)
+        assertEquals(WDPaneListWidth.defaultWidth.value, paneWidthDp().value, 1f)
         assertEquals(
             WDLandscapeTokens.DETAIL_PANE_MIN_WIDTH + 40f,
             nodeWidthDp("empty").value,
@@ -199,7 +201,7 @@ class WDListDetailContainerTest {
                 widthClass = WDWidthClass.Expanded,
                 orientation = WDOrientation.Landscape,
                 containerWidth = WDLandscapeTokens.LIST_DETAIL_MIN_TOTAL_WIDTH.dp,
-                contentMaxWidth = WDLandscapeTokens.CONTENT_MAX_WIDTH_EXPANDED.dp,
+                contentMaxWidth = WDContentMaxWidth.expanded,
                 paneWidth = preferred.value,
                 navTitleMode = WDNavigationTitleMode.Inline,
                 tabBarLayout = WDTabBarLayout.BottomEqualWidth,
@@ -221,17 +223,17 @@ class WDListDetailContainerTest {
             }
         }
         rule.waitForIdle()
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_MAX, paneWidthDp().value, 1f)
+        assertEquals(WDPaneListWidth.max.value, paneWidthDp().value, 1f)
         assertTrue(nodeWidthDp("empty").value >= WDLandscapeTokens.DETAIL_PANE_MIN_WIDTH)
 
         preferred.value = Dp(500f)
         rule.waitForIdle()
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_MAX, paneWidthDp().value, 1f)
+        assertEquals(WDPaneListWidth.max.value, paneWidthDp().value, 1f)
         assertTrue(nodeWidthDp("empty").value >= WDLandscapeTokens.DETAIL_PANE_MIN_WIDTH)
 
         preferred.value = Dp(200f)
         rule.waitForIdle()
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_MIN, paneWidthDp().value, 1f)
+        assertEquals(WDPaneListWidth.min.value, paneWidthDp().value, 1f)
         assertTrue(nodeWidthDp("empty").value >= WDLandscapeTokens.DETAIL_PANE_MIN_WIDTH)
     }
 }

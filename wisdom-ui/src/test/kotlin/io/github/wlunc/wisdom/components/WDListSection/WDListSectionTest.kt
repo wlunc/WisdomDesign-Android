@@ -90,7 +90,9 @@ class WDListSectionTest {
     @Test
     fun semanticChainUsesThemeAndTouchTarget() {
         val src = sources().single()
-        assertTrue(src.contains("modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true)"))
+        // P3 横版：内容限宽包装接管调用方 modifier；语义链（fillMaxWidth + mergeDescendants）不变。
+        assertTrue(src.contains("Modifier.fillMaxWidth().semantics(mergeDescendants = true)"))
+        assertTrue(src.contains("WDContentMaxWidth(metrics = metrics, modifier = modifier)"))
         assertTrue(src.contains("WDSemantics.join("))
         assertTrue(src.contains("Role.Button"))
         assertTrue(src.contains(".wdTouchTarget()"))

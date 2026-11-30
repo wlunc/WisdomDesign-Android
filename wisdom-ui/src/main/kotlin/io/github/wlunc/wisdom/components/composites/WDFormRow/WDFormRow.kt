@@ -15,6 +15,8 @@ import androidx.compose.ui.semantics.semantics
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.generated.WDType
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.WDContentMaxWidth
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.typography.toTextStyle
 
@@ -35,6 +37,8 @@ public fun WDFormRow(
     requiredLabel: String? = null,
     control: @Composable () -> Unit,
 ) {
+    // P3 横版：只读 metrics（content.maxWidth），表单仍单列、居中限宽 640/720。
+    val metrics = LocalLayoutMetrics.current
     val colors = WDTheme.colors
     val supporting = WDFormRowGeometry.helperText(helper, error)
     val labelled = if (requiredLabel != null) label + " " + requiredLabel else label
@@ -58,24 +62,26 @@ public fun WDFormRow(
             ) { content(); control() }
         }
     }
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = (WDSize.touchTargetMin - WDSize.rowHeightCompact) / 2)
-            .semantics(mergeDescendants = true) {
-                contentDescription = labelled
-                if (error != null) semanticsError(error)
-            },
-        verticalArrangement = Arrangement.spacedBy(WDSpacing.s1),
-    ) {
-        body()
-        if (supporting != null) {
-            BasicText(
-                text = supporting,
-                style = WDType.footnote.toTextStyle().copy(
-                    color = if (error != null) colors.statusDanger else colors.textSecondary,
-                ),
-            )
+    WDContentMaxWidth(metrics = metrics, modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = (WDSize.touchTargetMin - WDSize.rowHeightCompact) / 2)
+                .semantics(mergeDescendants = true) {
+                    contentDescription = labelled
+                    if (error != null) semanticsError(error)
+                },
+            verticalArrangement = Arrangement.spacedBy(WDSpacing.s1),
+        ) {
+            body()
+            if (supporting != null) {
+                BasicText(
+                    text = supporting,
+                    style = WDType.footnote.toTextStyle().copy(
+                        color = if (error != null) colors.statusDanger else colors.textSecondary,
+                    ),
+                )
+            }
         }
     }
 }

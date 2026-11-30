@@ -291,6 +291,34 @@ public object WDSize {
     public val navbarStandard: Dp = 56.dp
 }
 
+/** 横版布局断点（U 令牌；按容器实测宽，不按屏幕宽 / 设备型号）。docs/09-layout.md §5.5.5 */
+public object WDBreakpoint {
+    /** breakpoint.compact.max = 427（Compact 上界 = 428 − 1；不是一个设计档位） */
+    public val compactMax: Dp = 427.dp
+    /** breakpoint.regular.min = 428（Regular 下界） */
+    public val regularMin: Dp = 428.dp
+    /** breakpoint.expanded.min = 744（Expanded 下界） */
+    public val expandedMin: Dp = 744.dp
+}
+
+/** 内容最大宽（U 令牌；Page Spec 只引符号名，不写数值）。 */
+public object WDContentMaxWidth {
+    /** content.maxWidth.compact = 640（手机 / 横屏单列内容最大宽） */
+    public val compact: Dp = 640.dp
+    /** content.maxWidth.expanded = 720（平板 / 宽容器内容最大宽） */
+    public val expanded: Dp = 720.dp
+}
+
+/** list pane 宽（U 令牌；detail 最小 480 是布局规则、不建令牌）。 */
+public object WDPaneListWidth {
+    /** pane.listWidth.min = 320（list pane 最小宽） */
+    public val min: Dp = 320.dp
+    /** pane.listWidth.default = 320（list pane 默认宽） */
+    public val defaultWidth: Dp = 320.dp
+    /** pane.listWidth.max = 360（list pane 最大宽） */
+    public val max: Dp = 360.dp
+}
+
 /** 字阶。size 与 lineHeight 分开给，行高比由设计决定，不交给系统默认。 */
 @Immutable
 public class WDTextStyle internal constructor(

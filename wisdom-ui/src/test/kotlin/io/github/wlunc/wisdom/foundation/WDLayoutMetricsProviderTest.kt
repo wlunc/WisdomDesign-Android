@@ -12,8 +12,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.window.layout.WindowLayoutInfo
+import io.github.wlunc.wisdom.foundation.generated.WDContentMaxWidth
 import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
-import io.github.wlunc.wisdom.foundation.layout.WDLandscapeTokens
 import io.github.wlunc.wisdom.foundation.layout.WDLayoutMetrics
 import io.github.wlunc.wisdom.foundation.layout.WDOrientation
 import io.github.wlunc.wisdom.foundation.layout.WDProvideLayoutMetrics
@@ -88,13 +88,13 @@ class WDLayoutMetricsProviderTest {
         rule.waitForIdle()
         assertEquals(WDWidthClass.Expanded, probe.metrics?.widthClass)
         assertEquals(900f, probe.metrics?.containerWidth?.value)
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_EXPANDED.dp, probe.metrics?.contentMaxWidth)
+        assertEquals(WDContentMaxWidth.expanded, probe.metrics?.contentMaxWidth)
 
         width.value = Dp(600f)
         rule.waitForIdle()
         assertEquals(WDWidthClass.Regular, probe.metrics?.widthClass)
         assertEquals(600f, probe.metrics?.containerWidth?.value)
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_COMPACT.dp, probe.metrics?.contentMaxWidth)
+        assertEquals(WDContentMaxWidth.compact, probe.metrics?.contentMaxWidth)
 
         width.value = Dp(390f)
         rule.waitForIdle()

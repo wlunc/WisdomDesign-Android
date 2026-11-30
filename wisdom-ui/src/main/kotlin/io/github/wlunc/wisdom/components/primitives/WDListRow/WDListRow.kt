@@ -28,6 +28,8 @@ import io.github.wlunc.wisdom.foundation.accessibility.rememberWDHaptics
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.generated.WDType
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.WDContentMaxWidth
 import io.github.wlunc.wisdom.foundation.layout.WDLayout
 import io.github.wlunc.wisdom.foundation.layout.WDLayoutDensity
 import io.github.wlunc.wisdom.foundation.layout.wdTouchTarget
@@ -154,7 +156,10 @@ public fun WDListRow(
         subtitle != null,
         trailingText != null || trailing != null,
     )
-    val baseModifier = modifier
+    // P3 横版：只读 metrics（paneWidth / content.maxWidth），单列限宽 640/720；
+    // 分栏时 pane 宽 < 限宽 ⇒ 几何不变（列表按 pane 限宽）。行高/密度与选中态语义不变。
+    val metrics = LocalLayoutMetrics.current
+    val baseModifier = Modifier
         .fillMaxWidth()
         .height(rowHeight)
         .wdTouchTarget()
@@ -175,12 +180,14 @@ public fun WDListRow(
     } else {
         baseModifier.clearAndSetSemantics {}
     }
-    Box(modifier = finalModifier, contentAlignment = Alignment.Center) { content() }
-    if (showsSeparator) {
-        Box(
-            modifier = Modifier.fillMaxWidth().height(WDSpacing.s1)
-                .background(WDTheme.colors.borderHairline)
-                .clearAndSetSemantics {},
-        )
+    WDContentMaxWidth(metrics = metrics, modifier = modifier) {
+        Box(modifier = finalModifier, contentAlignment = Alignment.Center) { content() }
+        if (showsSeparator) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(WDSpacing.s1)
+                    .background(WDTheme.colors.borderHairline)
+                    .clearAndSetSemantics {},
+            )
+        }
     }
 }

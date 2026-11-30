@@ -20,11 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.wlunc.wisdom.foundation.generated.WDPaneListWidth
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.generated.WDType
 import io.github.wlunc.wisdom.foundation.layout.WDListDetailContainer
-import io.github.wlunc.wisdom.foundation.layout.WDLandscapeTokens
 import io.github.wlunc.wisdom.foundation.layout.WDProvideLayoutMetrics
 import io.github.wlunc.wisdom.foundation.typography.toTextStyle
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
@@ -95,7 +95,7 @@ class WDListDetailScreenshotTest {
         capture("container-1024-expanded-split-empty")
 
         val density = rule.density.density
-        val listPanePx = (WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT * density).toInt()
+        val listPanePx = (WDPaneListWidth.defaultWidth.value * density).toInt()
         val decor = rule.activity.window.decorView
         val frame = renderDecor(decor.width, decor.height)
         val listPixel = frame.getPixel(listPanePx / 2, frame.height / 2)

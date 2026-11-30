@@ -42,6 +42,8 @@ import io.github.wlunc.wisdom.foundation.generated.WDMotion
 import io.github.wlunc.wisdom.foundation.generated.WDRadius
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.generated.WDState
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.WDContentMaxWidth
 import io.github.wlunc.wisdom.foundation.layout.WDLayout
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.theme.rememberWDMotionScale
@@ -138,7 +140,9 @@ public fun WDCard(
         else -> WDElevation.level0
     }
     val pressedOverlayColor = WDTheme.colors.fillPressed
-    val cardModifier = modifier
+    // P3 横版：只读 metrics（content.maxWidth），卡片居中限宽 640/720；列数由宿主按容器宽计算。
+    val metrics = LocalLayoutMetrics.current
+    val cardModifier = Modifier
         .wdElevation(elevation, shape)
         .clip(shape)
         .then(cardBackground(effectiveStyle))
@@ -152,9 +156,11 @@ public fun WDCard(
         .heightIn(min = WDCardLayout.minCardHeight(WDTheme.layout, hasMedia))
         .wrapContentHeight(Alignment.Top)
         .semantics(mergeDescendants = true) {}
-    Column(modifier = cardModifier) {
-        if (media != null && effectiveStyle == WDCardStyle.Media) WDCardMediaBand(media)
-        Box(modifier = Modifier.fillMaxWidth().padding(WDTheme.layout.cardPadding)) { content() }
+    WDContentMaxWidth(metrics = metrics, modifier = modifier) {
+        Column(modifier = cardModifier) {
+            if (media != null && effectiveStyle == WDCardStyle.Media) WDCardMediaBand(media)
+            Box(modifier = Modifier.fillMaxWidth().padding(WDTheme.layout.cardPadding)) { content() }
+        }
     }
 }
 

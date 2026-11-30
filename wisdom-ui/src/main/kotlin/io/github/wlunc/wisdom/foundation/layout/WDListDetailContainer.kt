@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
+import io.github.wlunc.wisdom.foundation.generated.WDPaneListWidth
 
 /**
  * 布局形态（对应 Page Spec 1.2 的 `layoutVariant`，09-layout §5.5.3）：
@@ -93,8 +94,8 @@ public fun <ID> WDListDetailContainer(
  * 并保证 detail pane ≥ 480（容器只在 ≥ 840 时两栏，正常不会触发兜底）。
  */
 internal fun wdResolveListPaneWidth(containerWidth: Dp, preferredPaneWidth: Dp): Dp {
-    val minWidth = WDLandscapeTokens.PANE_LIST_WIDTH_MIN.dp
-    val clamped = preferredPaneWidth.coerceIn(minWidth, WDLandscapeTokens.PANE_LIST_WIDTH_MAX.dp)
+    val minWidth = WDPaneListWidth.min
+    val clamped = preferredPaneWidth.coerceIn(minWidth, WDPaneListWidth.max)
     val maxForDetail = containerWidth - WDLandscapeTokens.DETAIL_PANE_MIN_WIDTH.dp
     return if (maxForDetail >= clamped) clamped else maxForDetail.coerceAtLeast(minWidth)
 }

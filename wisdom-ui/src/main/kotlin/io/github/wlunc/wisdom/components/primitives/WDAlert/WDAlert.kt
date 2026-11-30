@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -24,6 +25,8 @@ import io.github.wlunc.wisdom.foundation.generated.WDRadius
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.generated.WDType
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.isMeasured
 import io.github.wlunc.wisdom.foundation.layout.wdTouchTarget
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.typography.toTextStyle
@@ -41,6 +44,14 @@ public fun WDAlert(
     content: (@Composable () -> Unit)? = null,
 ) {
     if (!presented) return
+    // P3 横版：Alert 居中定宽（F 键 alert.maxWidth = 270），不随容器拉伸；
+    // 未注入适配层时保持旧 1.1 上限（sheet.max-width），像素不变。
+    val metrics = LocalLayoutMetrics.current
+    val alertWidthModifier = if (metrics.isMeasured) {
+        Modifier.width(metrics.alertMaxWidth)
+    } else {
+        Modifier.widthIn(max = WDSize.sheetMaxWidth)
+    }
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(
             modifier = Modifier
@@ -50,8 +61,7 @@ public fun WDAlert(
                 .clearAndSetSemantics {},
         )
         Column(
-            modifier = Modifier
-                .widthIn(max = WDSize.sheetMaxWidth)
+            modifier = alertWidthModifier
                 .clip(RoundedCornerShape(WDRadius.xl))
                 .background(WDTheme.colors.surfaceCardSolid)
                 .padding(WDSpacing.s6),

@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.window.layout.WindowInfoTracker
 import androidx.window.layout.WindowLayoutInfo
+import io.github.wlunc.wisdom.foundation.generated.WDBreakpoint
+import io.github.wlunc.wisdom.foundation.generated.WDContentMaxWidth
+import io.github.wlunc.wisdom.foundation.generated.WDPaneListWidth
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
@@ -113,18 +116,18 @@ internal fun wdComputeLayoutMetrics(
     val measuredWidth = if (containerWidth.isSpecified && containerWidth.value.isFinite()) {
         containerWidth
     } else {
-        Dp.Unspecified
+        Dp(0f)
     }
     val measuredHeight = if (containerHeight.isSpecified && containerHeight.value.isFinite()) {
         containerHeight
     } else {
-        Dp.Unspecified
+        Dp(0f)
     }
     val widthDp = measuredWidth.value.takeIf { it.isFinite() } ?: 0f
     val heightDp = measuredHeight.value.takeIf { it.isFinite() } ?: 0f
     val widthClass = when {
-        widthDp < WDLandscapeTokens.BREAKPOINT_REGULAR_MIN -> WDWidthClass.Compact
-        widthDp < WDLandscapeTokens.BREAKPOINT_EXPANDED_MIN -> WDWidthClass.Regular
+        widthDp < WDBreakpoint.regularMin.value -> WDWidthClass.Compact
+        widthDp < WDBreakpoint.expandedMin.value -> WDWidthClass.Regular
         else -> WDWidthClass.Expanded
     }
     val orientation = when (configuration.orientation) {
@@ -133,16 +136,14 @@ internal fun wdComputeLayoutMetrics(
         else -> if (widthDp > heightDp) WDOrientation.Landscape else WDOrientation.Portrait
     }
     val contentMaxWidth = if (widthClass == WDWidthClass.Expanded) {
-        WDLandscapeTokens.CONTENT_MAX_WIDTH_EXPANDED.dp
+        WDContentMaxWidth.expanded
     } else {
-        WDLandscapeTokens.CONTENT_MAX_WIDTH_COMPACT.dp
+        WDContentMaxWidth.compact
     }
-    val paneWidth = WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT
-        .dp
-        .coerceIn(
-            WDLandscapeTokens.PANE_LIST_WIDTH_MIN.dp,
-            WDLandscapeTokens.PANE_LIST_WIDTH_MAX.dp,
-        )
+    val paneWidth = WDPaneListWidth.defaultWidth.coerceIn(
+        WDPaneListWidth.min,
+        WDPaneListWidth.max,
+    )
     val navTitleMode = if (orientation == WDOrientation.Landscape || widthClass != WDWidthClass.Compact) {
         WDNavigationTitleMode.Inline
     } else {

@@ -17,6 +17,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.generated.WDType
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.WDContentMaxWidth
 import io.github.wlunc.wisdom.foundation.layout.wdTouchTarget
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.accessibility.WDSemantics
@@ -74,45 +76,52 @@ public fun <Item> WDListSection(
     if (items.isEmpty()) return
     val sectionSlots = WDListSectionSlots.ORDER
     val stateOrder = WDListSectionVisualState.delegated
-    Column(modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { }) {
-        if (header != null) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = WDSpacing.s1).wdTouchTarget(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                BasicText(
-                    text = header,
-                    style = WDType.overline.toTextStyle().copy(color = WDTheme.colors.textSecondary),
-                    modifier = Modifier.weight(weight = 1f)
-                        .semantics { contentDescription = WDSemantics.join(WDSpacing.s1.value.toString(), header) },
-                )
-                if (headerAction != null) {
+    // P3 横版：只读 metrics（paneWidth / content.maxWidth），单列限宽 640/720；
+    // 分栏时 pane 宽 < 限宽 ⇒ 本包装不改变几何（列表按 pane 限宽，不套整版）。
+    val metrics = LocalLayoutMetrics.current
+    WDContentMaxWidth(metrics = metrics, modifier = modifier) {
+        Column(
+            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) { },
+        ) {
+            if (header != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = WDSpacing.s1).wdTouchTarget(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     BasicText(
-                        text = headerAction.label,
-                        style = WDType.footnote.toTextStyle().copy(
-                            color = WDTheme.colors.textBrand,
-                            textAlign = TextAlign.End,
-                        ),
-                        modifier = Modifier.padding(start = WDSpacing.s3)
-                            .wdTouchTarget()
-                            .clickable(role = Role.Button) { headerAction.action() }
-                            .semantics(mergeDescendants = true) { contentDescription = headerAction.label },
+                        text = header,
+                        style = WDType.overline.toTextStyle().copy(color = WDTheme.colors.textSecondary),
+                        modifier = Modifier.weight(weight = 1f)
+                            .semantics { contentDescription = WDSemantics.join(WDSpacing.s1.value.toString(), header) },
                     )
+                    if (headerAction != null) {
+                        BasicText(
+                            text = headerAction.label,
+                            style = WDType.footnote.toTextStyle().copy(
+                                color = WDTheme.colors.textBrand,
+                                textAlign = TextAlign.End,
+                            ),
+                            modifier = Modifier.padding(start = WDSpacing.s3)
+                                .wdTouchTarget()
+                                .clickable(role = Role.Button) { headerAction.action() }
+                                .semantics(mergeDescendants = true) { contentDescription = headerAction.label },
+                        )
+                    }
+                }
+                Column(modifier = Modifier.padding(top = WDSpacing.s3).background(WDTheme.colors.bgGrouped)) {
+                    items.forEachIndexed { index, item ->
+                        val selected = selection.any { selectedId -> selectedId.value == item }
+                        val context = WDListSectionRowContext(
+                            isSelected = selected,
+                            isLast = index == items.lastIndex,
+                        )
+                        row(item, context)
+                    }
                 }
             }
-            Column(modifier = Modifier.padding(top = WDSpacing.s3).background(WDTheme.colors.bgGrouped)) {
-                items.forEachIndexed { index, item ->
-                    val selected = selection.any { selectedId -> selectedId.value == item }
-                    val context = WDListSectionRowContext(
-                        isSelected = selected,
-                        isLast = index == items.lastIndex,
-                    )
-                    row(item, context)
-                }
+            if (footer != null) {
+                Column(modifier = Modifier.padding(top = WDSpacing.s2)) { footer() }
             }
-        }
-        if (footer != null) {
-            Column(modifier = Modifier.padding(top = WDSpacing.s2)) { footer() }
         }
     }
 }

@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import io.github.wlunc.wisdom.foundation.generated.WDRadius
 import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.generated.WDType
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
 import io.github.wlunc.wisdom.foundation.layout.wdSystemGestureExclusion
 import io.github.wlunc.wisdom.foundation.layout.wdTouchTarget
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
@@ -46,6 +47,15 @@ public fun WDBottomSheet(
     footer: (@Composable () -> Unit)? = null,
 ) {
     if (!presented) return
+    // P3 横版：只读 metrics（widthClass / sheet.maxWidth），组件不再按屏幕宽自行判断。
+    val metrics = LocalLayoutMetrics.current
+    val panelWidth = WDBottomSheetMetrics.panelWidth(metrics.containerWidth, metrics)
+    val sheetWidthModifier = if (panelWidth != null) {
+        Modifier.width(panelWidth)
+    } else {
+        // 未注入适配层：保持旧 1.1 行为（通栏 + 上限 480），像素不变。
+        Modifier.fillMaxWidth().widthIn(max = WDBottomSheetGeometry.maxWidth)
+    }
     val sheetShape = RoundedCornerShape(
         topStart = WDBottomSheetGeometry.cornerRadius,
         topEnd = WDBottomSheetGeometry.cornerRadius,
@@ -69,9 +79,7 @@ public fun WDBottomSheet(
     ) {
         Box(modifier = scrimDismiss().background(WDTheme.colors.fillField).clearAndSetSemantics {})
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .widthIn(max = WDBottomSheetGeometry.maxWidth)
+            modifier = sheetWidthModifier
                 .clip(sheetShape)
                 .background(WDTheme.colors.surfaceCardSolid)
                 .padding(horizontal = WDSpacing.s5)

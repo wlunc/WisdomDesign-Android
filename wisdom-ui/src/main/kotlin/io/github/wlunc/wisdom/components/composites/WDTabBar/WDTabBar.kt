@@ -12,12 +12,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -53,6 +53,9 @@ import io.github.wlunc.wisdom.foundation.generated.WDState
 import io.github.wlunc.wisdom.foundation.generated.WDType
 import io.github.wlunc.wisdom.foundation.icons.WDIconSize
 import io.github.wlunc.wisdom.foundation.icons.rememberWDIconResolve
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.WDLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.WDTabBarLayout
 import io.github.wlunc.wisdom.foundation.layout.wdTouchTarget
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.theme.rememberWDMotionScale
@@ -112,6 +115,16 @@ internal object WDTabBarGeometry {
 
     /** 动作位列宽 / 热区宽 48 (size.touch-target-min, 本端触控下限). */
     internal fun accessoryColumnWidth(): Dp = WDSize.touchTargetMin
+
+    /** P3 横版：Tab 栏形态由 metrics 决定（MVP 只有底部等宽一档，不因方向/宽档转侧轨）。 */
+    internal fun resolvedLayout(metrics: WDLayoutMetrics): WDTabBarLayout = metrics.tabBarLayout
+
+    /**
+     * 底部安全区：系统 navigationBars 与 metrics.safeAreaBottom 取较大值，**只承担一次**
+     * （F 键 `insets.strategy.*`：不叠加）。
+     */
+    internal fun bottomInset(systemBottom: Dp, metrics: WDLayoutMetrics): Dp =
+        maxOf(systemBottom, metrics.safeAreaBottom)
 }
 
 /**
@@ -153,9 +166,16 @@ public fun WDTabBar(
     modifier: Modifier = Modifier,
 ) {
     check(WDTabBarGeometry.uniqueIds(items)) { "WDTabBar item ids must be unique" }
+    // P3 横版：只读 metrics 的形态与底部安全区，组件不自行判断方向/宽档。
+    val metrics = LocalLayoutMetrics.current
+    val layout = WDTabBarGeometry.resolvedLayout(metrics)
+    val bottomInset = WDTabBarGeometry.bottomInset(
+        systemBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+        metrics = metrics,
+    )
     val colors = WDTheme.colors
     Row(
-        modifier = modifier.wdTabBarSurface(colors),
+        modifier = modifier.wdTabBarSurface(colors, layout, bottomInset),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -189,9 +209,15 @@ public fun WDTabBar(
     modifier: Modifier = Modifier,
 ) {
     check(WDTabBarGeometry.uniqueIds(items)) { "WDTabBar item ids must be unique" }
+    val metrics = LocalLayoutMetrics.current
+    val layout = WDTabBarGeometry.resolvedLayout(metrics)
+    val bottomInset = WDTabBarGeometry.bottomInset(
+        systemBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+        metrics = metrics,
+    )
     val colors = WDTheme.colors
     val slotIndex = WDTabBarGeometry.accessorySlot(accessory.slotIndex, items.size)
-    Box(modifier.wdTabBarSurface(colors)) {
+    Box(modifier.wdTabBarSurface(colors, layout, bottomInset)) {
         Layout(
             content = {
                 items.forEach { item ->
@@ -235,15 +261,26 @@ public fun WDTabBar(
     }
 }
 
-/** 胶囊外框: 旧路径与新路径复用同一串修饰符, 材质/圆角/内边距逐值一致. */
+/**
+ * 胶囊外框: 旧路径与新路径复用同一串修饰符, 材质/圆角/内边距逐值一致。
+ * 横版 P3：底部安全区由 metrics + 系统 insets 取较大值承担一次（不叠加，不重复留白）。
+ */
 @Composable
-private fun Modifier.wdTabBarSurface(colors: WDColors): Modifier = this
-    .fillMaxWidth()
-    .height(WDSize.tabbarHeight)
-    .windowInsetsPadding(WindowInsets.navigationBars)
-    .clip(RoundedCornerShape(WDRadius.lg))
-    .background(colors.surfaceCardSolid)
-    .padding(horizontal = WDSpacing.s2)
+private fun Modifier.wdTabBarSurface(
+    colors: WDColors,
+    layout: WDTabBarLayout,
+    bottomInset: Dp,
+): Modifier {
+    // MVP 只有底部等宽一档（侧轨【未验证】）；显式消费 metrics，保留分支给后续侧轨 change。
+    val bottom = if (layout == WDTabBarLayout.BottomEqualWidth) bottomInset else Dp(0f)
+    return this
+        .fillMaxWidth()
+        .height(WDSize.tabbarHeight)
+        .padding(bottom = bottom)
+        .clip(RoundedCornerShape(WDRadius.lg))
+        .background(colors.surfaceCardSolid)
+        .padding(horizontal = WDSpacing.s2)
+}
 
 @Composable
 private fun WDTabBarCell(

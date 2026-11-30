@@ -3,6 +3,9 @@ package io.github.wlunc.wisdom.foundation
 import android.content.res.Configuration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.wlunc.wisdom.foundation.generated.WDBreakpoint
+import io.github.wlunc.wisdom.foundation.generated.WDContentMaxWidth
+import io.github.wlunc.wisdom.foundation.generated.WDPaneListWidth
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 import io.github.wlunc.wisdom.foundation.layout.WDLandscapeTokens
 import io.github.wlunc.wisdom.foundation.layout.WDLayoutMetrics
@@ -24,7 +27,7 @@ import java.io.File
  * 横版 metrics 契约单测（openspec add-landscape-layout-support / tasks 2.4）。
  *
  * 覆盖：三档容器宽断点、内容最大宽、pane 宽、方向、导航标题形态、默认值、
- * 无界容器宽降级、以及「U 令牌镜像常量 ↔ 设计仓令牌源」漂移断言（TODO(t8) 后切回生成物）。
+ * 无界容器宽降级、以及「generated U 令牌 ↔ 设计仓令牌源」漂移断言（OpenSpec 1.7 / t8 后镜像已删除）。
  */
 @RunWith(RobolectricTestRunner::class)
 class WDLayoutMetricsTest {
@@ -49,15 +52,15 @@ class WDLayoutMetricsTest {
 
     @Test
     fun `内容最大宽按档位取 U 令牌`() {
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_COMPACT.dp, metrics(390f).contentMaxWidth)
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_COMPACT.dp, metrics(600f).contentMaxWidth)
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_EXPANDED.dp, metrics(900f).contentMaxWidth)
+        assertEquals(WDContentMaxWidth.compact, metrics(390f).contentMaxWidth)
+        assertEquals(WDContentMaxWidth.compact, metrics(600f).contentMaxWidth)
+        assertEquals(WDContentMaxWidth.expanded, metrics(900f).contentMaxWidth)
     }
 
     @Test
     fun `list pane 宽取 default 且夹在 320 到 360`() {
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT.dp, metrics(390f).paneWidth)
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT.dp, metrics(1024f).paneWidth)
+        assertEquals(WDPaneListWidth.defaultWidth, metrics(390f).paneWidth)
+        assertEquals(WDPaneListWidth.defaultWidth, metrics(1024f).paneWidth)
         assertTrue(metrics(390f).paneWidth.value in 320f..360f)
     }
 
@@ -109,9 +112,9 @@ class WDLayoutMetricsTest {
         val default = WDLayoutMetrics.Default
         assertEquals(WDWidthClass.Compact, default.widthClass)
         assertEquals(WDOrientation.Portrait, default.orientation)
-        assertEquals(Dp.Unspecified, default.containerWidth)
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_COMPACT.dp, default.contentMaxWidth)
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT.dp, default.paneWidth)
+        assertEquals(Dp(0f), default.containerWidth)
+        assertEquals(WDContentMaxWidth.compact, default.contentMaxWidth)
+        assertEquals(WDPaneListWidth.defaultWidth, default.paneWidth)
         assertEquals(WDNavigationTitleMode.CallerDefault, default.navTitleMode)
         assertEquals(WDTabBarLayout.BottomEqualWidth, default.tabBarLayout)
         assertEquals(WDSize.sheetMaxWidth, default.sheetMaxWidth)
@@ -127,7 +130,7 @@ class WDLayoutMetricsTest {
                 Dp.Infinity,
             )
             assertEquals(WDWidthClass.Compact, metrics.widthClass)
-            assertEquals(Dp.Unspecified, metrics.containerWidth)
+            assertEquals(Dp(0f), metrics.containerWidth)
         }
     }
 
@@ -141,7 +144,7 @@ class WDLayoutMetricsTest {
     }
 
     @Test
-    fun `U 令牌镜像常量与设计仓令牌源一致`() {
+    fun `generated U 令牌与设计仓令牌源一致`() {
         val tokenFile = File("../../wisdomdesign/tokens/wisdom.tokens.json")
         assumeTrue("设计仓不在同一工作区，跳过跨仓令牌源断言：${tokenFile.absolutePath}", tokenFile.exists())
         val root = JSONObject(tokenFile.readText())
@@ -150,13 +153,13 @@ class WDLayoutMetricsTest {
             path.dropLast(1).forEach { node = node.getJSONObject(it) }
             return node.getJSONObject(path.last()).getString("\$value").toFloat()
         }
-        assertEquals(WDLandscapeTokens.BREAKPOINT_COMPACT_MAX, value("breakpoint", "compact", "max"))
-        assertEquals(WDLandscapeTokens.BREAKPOINT_REGULAR_MIN, value("breakpoint", "regular", "min"))
-        assertEquals(WDLandscapeTokens.BREAKPOINT_EXPANDED_MIN, value("breakpoint", "expanded", "min"))
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_COMPACT, value("content", "maxWidth", "compact"))
-        assertEquals(WDLandscapeTokens.CONTENT_MAX_WIDTH_EXPANDED, value("content", "maxWidth", "expanded"))
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_MIN, value("pane", "listWidth", "min"))
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT, value("pane", "listWidth", "default"))
-        assertEquals(WDLandscapeTokens.PANE_LIST_WIDTH_MAX, value("pane", "listWidth", "max"))
+        assertEquals(WDBreakpoint.compactMax.value, value("breakpoint", "compact", "max"))
+        assertEquals(WDBreakpoint.regularMin.value, value("breakpoint", "regular", "min"))
+        assertEquals(WDBreakpoint.expandedMin.value, value("breakpoint", "expanded", "min"))
+        assertEquals(WDContentMaxWidth.compact.value, value("content", "maxWidth", "compact"))
+        assertEquals(WDContentMaxWidth.expanded.value, value("content", "maxWidth", "expanded"))
+        assertEquals(WDPaneListWidth.min.value, value("pane", "listWidth", "min"))
+        assertEquals(WDPaneListWidth.defaultWidth.value, value("pane", "listWidth", "default"))
+        assertEquals(WDPaneListWidth.max.value, value("pane", "listWidth", "max"))
     }
 }

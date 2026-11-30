@@ -28,6 +28,8 @@ import io.github.wlunc.wisdom.foundation.generated.WDSpacing
 import io.github.wlunc.wisdom.foundation.generated.WDType
 import io.github.wlunc.wisdom.foundation.icons.WDIconSize
 import io.github.wlunc.wisdom.foundation.icons.rememberWDIconResolve
+import io.github.wlunc.wisdom.foundation.layout.LocalLayoutMetrics
+import io.github.wlunc.wisdom.foundation.layout.WDNavigationTitleMode
 import io.github.wlunc.wisdom.foundation.layout.wdTouchTarget
 import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.typography.toTextStyle
@@ -49,6 +51,16 @@ internal object WDNavigationBarGeometry {
         WDNavigationBarMode.LargeTitle -> WDSize.navbarStandard.value * 2
     }
     internal fun maxActions(actions: List<WDNavigationBarAction>): Boolean = actions.size <= 2
+
+    /**
+     * 横版 P3（design Android 矩阵 / 09-layout §5.5.1）：metrics 要求内联（横屏或 widthClass ≥ regular）
+     * ⇒ 强制 Inline 44；否则沿用调用方 mode。纯函数便于单测，不新增公开参数。
+     */
+    internal fun effectiveMode(
+        mode: WDNavigationBarMode,
+        navTitleMode: WDNavigationTitleMode,
+    ): WDNavigationBarMode =
+        if (navTitleMode == WDNavigationTitleMode.Inline) WDNavigationBarMode.Inline else mode
 }
 
 @Composable
@@ -62,13 +74,16 @@ public fun WDNavigationBar(
     actions: List<WDNavigationBarAction> = emptyList(),
 ) {
     check(WDNavigationBarGeometry.maxActions(actions)) { "WDNavigationBar supports at most 2 actions" }
+    // P3 横版：只读 metrics，不自行判断屏幕方向 / 宽档（大标题在横屏或 regular+ 降级内联 44）。
+    val metrics = LocalLayoutMetrics.current
+    val effectiveMode = WDNavigationBarGeometry.effectiveMode(mode, metrics.navTitleMode)
     val colors = WDTheme.colors
     val haptics = rememberWDHaptics()
     val background = if (style == WDNavigationBarStyle.Glass) colors.surfaceGlassStrong else colors.surfaceCardSolid
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(WDNavigationBarGeometry.height(mode).dp)
+            .height(WDNavigationBarGeometry.height(effectiveMode).dp)
             .windowInsetsPadding(WindowInsets.statusBars)
             .background(background)
             .padding(horizontal = WDSpacing.s2)
@@ -91,7 +106,7 @@ public fun WDNavigationBar(
         }
         BasicText(
             text = title,
-            style = if (mode == WDNavigationBarMode.LargeTitle) WDType.largeTitle.toTextStyle().copy(color = colors.textPrimary)
+            style = if (effectiveMode == WDNavigationBarMode.LargeTitle) WDType.largeTitle.toTextStyle().copy(color = colors.textPrimary)
                 else WDType.headline.toTextStyle().copy(color = colors.textPrimary),
             modifier = Modifier.weight(1f),
             maxLines = Int.MAX_VALUE,

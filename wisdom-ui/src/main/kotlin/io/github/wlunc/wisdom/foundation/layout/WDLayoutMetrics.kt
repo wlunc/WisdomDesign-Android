@@ -5,6 +5,9 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
+import io.github.wlunc.wisdom.foundation.generated.WDContentMaxWidth
+import io.github.wlunc.wisdom.foundation.generated.WDPaneListWidth
 import io.github.wlunc.wisdom.foundation.generated.WDSize
 
 /**
@@ -42,7 +45,7 @@ public enum class WDTabBarLayout { BottomEqualWidth }
 public class WDLayoutMetrics internal constructor(
     public val widthClass: WDWidthClass,
     public val orientation: WDOrientation,
-    /** 容器实测宽（唯一断点真源）；未注入时 = [Dp.Unspecified]。 */
+    /** 容器实测宽（唯一断点真源）；未注入时 = 0（见 [isMeasured]）。 */
     public val containerWidth: Dp,
     /** 内容最大宽：compact/regular = 640、expanded = 720（令牌 `content.maxWidth.*`）。 */
     public val contentMaxWidth: Dp,
@@ -98,9 +101,9 @@ public class WDLayoutMetrics internal constructor(
         public val Default: WDLayoutMetrics = WDLayoutMetrics(
             widthClass = WDWidthClass.Compact,
             orientation = WDOrientation.Portrait,
-            containerWidth = Dp.Unspecified,
-            contentMaxWidth = WDLandscapeTokens.CONTENT_MAX_WIDTH_COMPACT.dp,
-            paneWidth = WDLandscapeTokens.PANE_LIST_WIDTH_DEFAULT.dp,
+            containerWidth = Dp(0f),
+            contentMaxWidth = WDContentMaxWidth.compact,
+            paneWidth = WDPaneListWidth.defaultWidth,
             navTitleMode = WDNavigationTitleMode.CallerDefault,
             tabBarLayout = WDTabBarLayout.BottomEqualWidth,
             sheetMaxWidth = WDSize.sheetMaxWidth,
@@ -117,3 +120,11 @@ public class WDLayoutMetrics internal constructor(
  */
 public val LocalLayoutMetrics: ProvidableCompositionLocal<WDLayoutMetrics> =
     staticCompositionLocalOf { WDLayoutMetrics.Default }
+
+/**
+ * 是否由适配层实测注入（默认值 `containerWidth == 0` = 未注入；与 iOS `isMeasured` 同口径）。
+ *
+ * 组件用它保护旧路径：未注入 ⇒ 不套横版新布局，旧 1.1 页面像素逐字节不变（design D10）。
+ */
+internal val WDLayoutMetrics.isMeasured: Boolean
+    get() = containerWidth.isSpecified && containerWidth.value > 0f
