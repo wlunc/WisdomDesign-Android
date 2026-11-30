@@ -79,4 +79,26 @@ class WDLandscapeSourceScanTest {
         val api = File("api/wisdom-ui.api").readText()
         assertFalse(api.contains("androidx/window"))
     }
+
+    @Test
+    fun `debug-only 测试只放 src-testDebug`() {
+        // t12：Robolectric / Compose UI 测试与 golden fixtures 依赖 debugImplementation 的
+        // ui-test-manifest，只能放 src/testDebug；src/test 保持纯 JVM，releaseUnitTest 才不会红。
+        val shared = File("src/test/kotlin").walkTopDown()
+            .filter { it.isFile && it.extension == "kt" }
+            // 本护栏自身持有这些模式串，跳过自身。
+            .filter { it.name != "WDLandscapeSourceScanTest.kt" }
+            .toList()
+        val rules = listOf(
+            "RobolectricTestRunner",
+            "io.github.wlunc.wisdom.golden",
+            "createComposeRule",
+            "createAndroidComposeRule",
+        )
+        val hits = shared.filter { file ->
+            val body = file.readText()
+            rules.any { body.contains(it) }
+        }.map { it.name }
+        assertTrue("debug-only 测试请放 src/testDebug，src/test 只留纯 JVM：$hits", hits.isEmpty())
+    }
 }

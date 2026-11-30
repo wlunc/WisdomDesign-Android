@@ -22,6 +22,8 @@ android {
 
     testOptions {
         // Robolectric：JVM 单测需要合并后的 AndroidManifest（含 ui-test-manifest 的 ComponentActivity）。
+        // 注意：Compose UI / Robolectric 测试放 src/testDebug（debugImplementation ui-test-manifest
+        // 只在 debug 变体提供 ComponentActivity）；src/test 保持纯 JVM，releaseUnitTest 才能编译并跑绿。
         unitTests {
             isIncludeAndroidResources = true
         }

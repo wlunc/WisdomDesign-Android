@@ -71,7 +71,7 @@
 | `node tools/ai-skill/cli.js test` / `check` | 已验证 exit 0；t8 的 releaseKind 已知红已转绿 |
 | `./gradlew :wisdom-ui:wisdomGate` | 已验证 exit 0（G1–G13 + apiCheck + assembleRelease/Debug + testDebugUnitTest；59 测试类 322 tests / 0 failures） |
 | `./gradlew :wisdom-ui:apiDump && git diff --exit-code -- wisdom-ui/api/wisdom-ui.api` | 已验证零 diff（基线已在 c987e86 同批提交） |
-| `./gradlew test`（全 variant） | 【未验证】/ 已知红：`compileReleaseUnitTestKotlin` 失败——`src/test` 的 golden page / landscape 截图测试引用 `src/debug/kotlin/**/golden/WDGoldenPages.kt`（debug-only），release unit test source set 看不到。`wisdomGate` 只跑 `testDebugUnitTest`，故平台 PR 门禁为绿；release unit test 变体未通过 |
+| `./gradlew test`（全 variant） | 已验证 exit 0（t12 修复）：Robolectric / Compose UI 测试与 golden fixtures 移入 debug-only 的 `src/testDebug`（`ui-test-manifest` 只在 debug 变体提供 ComponentActivity），`src/test` 只留纯 JVM 测试；debug 变体 59 测试类全跑，release 变体编译并通过 48 个纯 JVM 测试类 |
 | `node ai/skill-provider/tools/validate-provider.js` | 已验证 exit 0（schema/哈希/18 cards；注意：该命令会重写 api cards 与 provider 元数据，复核后已 `git checkout -- ai/skill-provider/` 还原） |
 
 ## 8. 1.1 回归检查（OpenSpec 4.3）——已验证
@@ -83,6 +83,6 @@
 ## 9. 【未验证】总清单（不得写成已通过）
 
 1. 真机 / 模拟器像素走查、深色、AX 全矩阵、RTL、多窗口 / 折叠铰链矩阵。
-2. `./gradlew test` 全 variant 的 release unit test 变体（见 §7；debug 变体与 `wisdomGate` 已绿）。
+2. ~~`./gradlew test` 全 variant 的 release unit test 变体~~（t12 已修复：release unit test 编译并只跑纯 JVM 测试；Robolectric/Compose UI 测试为 debug 变体专属）。
 3. `safeAreaHorizontal/safeAreaBottom` 真机取值（P2 恒 0）；系统栏 insets 运行期消费。
 4. 独立设计复核、host load、native golden template compile（既有 provider 未验证项）。

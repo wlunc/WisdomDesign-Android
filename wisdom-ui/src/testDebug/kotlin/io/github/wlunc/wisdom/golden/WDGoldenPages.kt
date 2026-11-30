@@ -51,7 +51,7 @@ import io.github.wlunc.wisdom.foundation.theme.WDTheme
 import io.github.wlunc.wisdom.foundation.typography.toTextStyle
 
 /**
- * Android golden page 测试侧组合（**debug-only，不进发布面**；截图与交互测试共用）。
+ * Android golden page 测试侧组合（**test-only（debug 变体），不进发布面**；截图与交互测试共用）。
  *
  * 口径 = design「横屏一级页 / iPad 分栏」（OpenSpec 3.3 Android 半）：
  * - 横屏一级页：手机横屏单列（边距 20、内容最大宽由 metrics 限宽、导航内联 44、Tab 栏底部等宽）；
@@ -276,7 +276,7 @@ private fun TaskEmptyDetailPane() {
     }
 }
 
-/** golden page 样例图标（debug-only）：与 demo 同款的少量自绘 Material 风格图标。 */
+/** golden page 样例图标（test-only）：与 demo 同款的少量自绘 Material 风格图标。 */
 internal object WDGoldenIcons {
     private const val STROKE_WIDTH: Float = 1.8f
     private val INK: Color = Color.Black
